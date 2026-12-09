@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>متجر قاسم الصفدي – تطبيقات وألعاب مجانية للأندرويد</title>
+<meta name="description" content="متجر تطبيقات وألعاب أندرويد من المطوّر قاسم الصفدي. حمّل مجاناً، وسجّل بحساب جوجل لتصلك إشعارات التحديثات.">
+<meta name="theme-color" content="#0F4C47">
+<link rel="icon" href="dev.png">
+<link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#10302D;--soft:#4F6F6B;--bg:#F1F7F6;--card:#fff;--teal:#0F4C47;--teal2:#1E9E8F;--sun:#F7C52D;--blue:#3F6FA8;--line:#D6E6E3;box-sizing:border-box}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 "Tajawal","Segoe UI",Tahoma,sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.wrap{max-width:1000px;margin:0 auto;padding:0 16px}
+header{background:var(--teal);color:#fff;position:sticky;top:0;z-index:5}
+header .wrap{display:flex;align-items:center;gap:12px;padding-block:10px}
+.dev{display:flex;align-items:center;gap:12px;flex:1;min-width:0}
+.dev img{width:52px;height:52px;border-radius:50%;background:var(--sun);object-fit:cover;object-position:center top;flex:none}
+.dev b{display:block;font:400 24px/1.2 "Lalezar","Tajawal",sans-serif}
+.dev small{color:#BFE3DE;font-size:14px;display:block}
+.hbtn{background:#ffffff1f;border:0;color:#fff;border-radius:999px;padding:8px 16px;font-weight:700;position:relative;white-space:nowrap}
+.hbtn:hover{background:#ffffff33}
+.hbtn.g{background:#fff;color:var(--teal)}
+.badge{position:absolute;top:-4px;inset-inline-start:-4px;background:var(--sun);color:var(--ink);border-radius:999px;min-width:20px;height:20px;font-size:13px;display:grid;place-items:center;padding:0 5px}
+.uimg{width:32px;height:32px;border-radius:50%;vertical-align:middle}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0 8px}
+.tools input{flex:1;min-width:200px;padding:11px 18px;border-radius:999px;border:2px solid var(--line);background:#fff}
+.chip{border:2px solid var(--line);background:#fff;border-radius:999px;padding:8px 18px;font-weight:700}
+.chip[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;padding-block:14px 60px}
+.card{background:var(--card);border:2px solid transparent;border-radius:22px;padding:18px 12px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px;animation:in .5s both;animation-delay:calc(var(--i)*60ms);transition:transform .15s,border-color .15s}
+.card:hover{transform:translateY(-4px);border-color:var(--teal2)}
+@keyframes in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.ico{width:84px;height:84px;border-radius:20px;object-fit:cover;background:var(--teal2);color:#fff;display:grid;place-items:center;font:400 38px "Lalezar",sans-serif}
+.cn{font-weight:700;line-height:1.3}
+.cm{font-size:14px;color:var(--soft)}
+.empty{grid-column:1/-1;text-align:center;color:var(--soft);padding:50px 0}
+.btn{background:var(--teal2);color:#fff;border:0;border-radius:999px;padding:11px 30px;font-weight:700;font-size:18px}
+.btn:hover{background:var(--teal)}
+.btn.s{background:#fff;color:var(--teal);border:2px solid var(--line);font-size:16px;padding:8px 18px}
+.btn.d{background:#fff;color:#B3261E;border:2px solid #F0C9C6;font-size:16px;padding:8px 18px}
+dialog{border:0;border-radius:26px;padding:0;width:min(640px,94vw);max-height:90vh;background:var(--card);color:var(--ink);box-shadow:0 24px 70px #0f4c4766}
+dialog::backdrop{background:#0b2926aa}
+dialog[open]{animation:pop .25s}
+@keyframes pop{from{opacity:0;transform:scale(.95)}to{opacity:1;transform:none}}
+.dlg{padding:24px;overflow:auto;max-height:90vh}
+.top{display:flex;gap:16px;align-items:center}
+.top .ico{width:96px;height:96px;flex:none}
+.top h2{margin:0;font:400 30px/1.2 "Lalezar","Tajawal",sans-serif}
+.top p{margin:0;color:var(--soft);font-size:15px}
+.shots{display:flex;gap:10px;overflow-x:auto;padding:16px 0;scroll-snap-type:x mandatory}
+.shots img{height:300px;border-radius:14px;scroll-snap-align:start;flex:none;background:var(--bg)}
+.dlg h3{margin:14px 0 2px;font-size:18px}
+.dlg p.t{margin:0;white-space:pre-line;color:var(--soft)}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+label{display:block;font-weight:700;margin-top:12px}
+input[type=text],input[type=url],select,textarea{width:100%;padding:10px 14px;border:2px solid var(--line);border-radius:14px;background:#fff}
+textarea{min-height:90px}
+.close{float:inline-end;border:0;background:var(--bg);width:36px;height:36px;border-radius:50%;font-size:20px}
+.nl{list-style:none;padding:0;margin:12px 0 0}
+.nl li{padding:12px 14px;border-radius:14px;background:var(--bg);margin-bottom:8px;display:flex;justify-content:space-between;gap:10px;align-items:center}
+#toast{position:fixed;bottom:22px;inset-inline:0;margin-inline:auto;width:fit-content;max-width:92vw;background:var(--ink);color:#fff;padding:12px 22px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .25s;z-index:20}
+#toast.on{opacity:1}
+.warn{background:#FFF3CD;border-radius:14px;padding:12px 16px;margin-top:16px}
+footer{text-align:center;color:var(--soft);padding:0 0 36px;font-size:15px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="dev"><img src="dev.png" alt="قاسم الصفدي"><div><b>قاسم الصفدي</b><small>مطوّر تطبيقات وألعاب</small></div></div>
+  <button class="hbtn" id="bell" hidden aria-label="الإشعارات">🔔<span class="badge" id="bn" hidden>0</span></button>
+  <button class="hbtn" id="addb" hidden>+ إضافة</button>
+  <button class="hbtn g" id="auth">دخول بجوجل</button>
+</div></header>
+
+<main class="wrap">
+  <div id="cfgwarn" class="warn" hidden>الربط مع Firebase غير مفعّل بعد. ضع إعدادات مشروعك في أعلى السكربت (CONFIG).</div>
+  <div class="tools">
+    <input id="q" type="search" placeholder="ابحث عن تطبيق أو لعبة" aria-label="بحث">
+    <button class="chip" data-f="all" aria-pressed="true">الكل</button>
+    <button class="chip" data-f="app" aria-pressed="false">تطبيقات</button>
+    <button class="chip" data-f="game" aria-pressed="false">ألعاب</button>
+  </div>
+  <div class="grid" id="grid"></div>
+</main>
+<footer>© قاسم الصفدي · كل التطبيقات مجانية</footer>
+
+<dialog id="dlg"><div class="dlg" id="dbody"></div></dialog>
+<div id="toast" role="status"></div>
+
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {getAuth,GoogleAuthProvider,signInWithPopup,signOut,onAuthStateChanged} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import {getFirestore,collection,onSnapshot,doc,setDoc,deleteDoc,getDoc,getDocs,query,where,arrayUnion,arrayRemove} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+/* ===== الإعدادات: الصق هنا إعدادات Firebase وإيميلك ===== */
+const CONFIG={apiKey:"AIzaSyA9SAr7bxy5SPNx0D633vX-PygOpTiCT7Y",authDomain:"h-6fb50.firebaseapp.com",projectId:"h-6fb50",appId:"1:803429842673:web:695f638d49a8e8221df350"};
+const ADMIN_EMAIL="vvgvmohahadbbb@gmail.com";            // إيميل جوجل الخاص بك (أنت فقط تستطيع الإضافة والحذف)
+const EMAILJS={service:"",template:"",key:""}; // اختياري: لإرسال إيميل عند التحديث
+/* ======================================================= */
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const toast=m=>{const t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove("on"),3200)};
+let apps=[],user=null,follows=[],filter="all",editing=null,db,auth;
+const isAdmin=()=>user&&ADMIN_EMAIL&&user.email===ADMIN_EMAIL;
+const seen=id=>localStorage.getItem("seen_"+id);
+const setSeen=a=>localStorage.setItem("seen_"+a.id,a.version);
+const ico=a=>a.icon?`<img class="ico" src="${a.icon}" alt="">`:`<span class="ico">${esc((a.name||"؟")[0])}</span>`;
+const shrink=(file,max,q,type)=>new Promise(res=>{const r=new FileReader();r.onload=()=>{const i=new Image();i.onload=()=>{const k=Math.min(1,max/Math.max(i.width,i.height)),c=document.createElement("canvas");c.width=i.width*k;c.height=i.height*k;c.getContext("2d").drawImage(i,0,0,c.width,c.height);res(c.toDataURL(type,q))};i.src=r.result};r.readAsDataURL(file)});
+
+if(!CONFIG.apiKey){$("#cfgwarn").hidden=false;$("#grid").innerHTML='<p class="empty">لا توجد تطبيقات بعد.</p>'}
+else{
+  const fb=initializeApp(CONFIG);db=getFirestore(fb);auth=getAuth(fb);
+  onSnapshot(collection(db,"apps"),s=>{apps=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.updatedAt||0)-(a.updatedAt||0));render();bell()});
+  onAuthStateChanged(auth,async u=>{
+    user=u;follows=[];
+    if(u){const d=await getDoc(doc(db,"users",u.uid));follows=d.exists()?d.data().follows||[]:[]}
+    $("#auth").innerHTML=u?`<img class="uimg" src="${esc(u.photoURL||"dev.png")}" alt=""> خروج`:"دخول بجوجل";
+    $("#bell").hidden=!u;$("#addb").hidden=!isAdmin();bell();
+  });
+}
+
+/* الواجهة */
+function render(){
+  const q=$("#q").value.trim().toLowerCase();
+  const list=apps.filter(a=>(filter=="all"||a.type==filter)&&(!q||(a.name||"").toLowerCase().includes(q)));
+  $("#grid").innerHTML=list.length?list.map((a,i)=>`<button class="card" data-id="${a.id}" style="--i:${i}">${ico(a)}<span class="cn">${esc(a.name)}</span><span class="cm">${a.type=="game"?"لعبة":"تطبيق"} · ${esc(a.version)}</span></button>`).join(""):'<p class="empty">لا توجد نتائج.</p>';
+}
+$("#q").oninput=render;
+document.querySelectorAll(".chip").forEach(c=>c.onclick=()=>{filter=c.dataset.f;document.querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed",x==c));render()});
+$("#grid").onclick=e=>{const c=e.target.closest(".card");if(c)openApp(c.dataset.id)};
+const show=h=>{$("#dbody").innerHTML=h;if(!$("#dlg").open)$("#dlg").showModal()};
+$("#dlg").onclick=e=>{if(e.target==$("#dlg")||e.target.closest(".close"))$("#dlg").close()};
+
+function openApp(id){
+  const a=apps.find(x=>x.id==id);if(!a)return;
+  if(follows.includes(id))setSeen(a);bell();
+  show(`<button class="close" aria-label="إغلاق">×</button>
+  <div class="top">${ico(a)}<div><h2>${esc(a.name)}</h2><p>${a.type=="game"?"لعبة":"تطبيق"} · الإصدار ${esc(a.version)}</p></div></div>
+  <div class="shots">${(a.shots||[]).map(s=>`<img src="${s}" alt="لقطة شاشة">`).join("")}</div>
+  <h3>الوصف</h3><p class="t">${esc(a.desc)}</p>
+  ${a.notes?`<h3>الجديد في هذا الإصدار</h3><p class="t">${esc(a.notes)}</p>`:""}
+  <div class="row"><button class="btn" id="dl">تحميل مجاناً</button>
+  ${user?`<button class="btn s" id="fo">${follows.includes(id)?"إيقاف إشعارات التحديث":"أبلغني بالتحديثات"}</button>`:""}
+  ${isAdmin()?`<button class="btn s" id="ed">تعديل</button><button class="btn d" id="rm">حذف</button>`:""}</div>`);
+  $("#dl").onclick=async()=>{
+    if(a.apk)window.open(a.apk,"_blank","noopener");else toast("رابط التحميل غير متوفر بعد");
+    if(user&&!follows.includes(id))await follow(id,true);
+    else if(!user)toast("سجّل دخولك بجوجل لتصلك إشعارات التحديثات");
+  };
+  if($("#fo"))$("#fo").onclick=async()=>{await follow(id,!follows.includes(id));openApp(id)};
+  if($("#ed"))$("#ed").onclick=()=>form(a);
+  if($("#rm"))$("#rm").onclick=async()=>{if(confirm("حذف «"+a.name+"» نهائياً؟")){await deleteDoc(doc(db,"apps",id));$("#dlg").close();toast("تم الحذف")}};
+}
+async function follow(id,on){
+  follows=on?[...new Set([...follows,id])]:follows.filter(x=>x!=id);
+  await setDoc(doc(db,"users",user.uid),{email:user.email,name:user.displayName||"",follows:on?arrayUnion(id):arrayRemove(id)},{merge:true});
+  const a=apps.find(x=>x.id==id);if(on&&a)setSeen(a);
+  toast(on?"سنخبرك عند صدور تحديث":"تم إيقاف الإشعارات");bell();
+}
+function bell(){
+  const n=apps.filter(a=>follows.includes(a.id)&&seen(a.id)!=a.version);
+  $("#bn").hidden=!n.length;$("#bn").textContent=n.length;return n;
+}
+$("#bell").onclick=()=>{
+  const n=bell();
+  show(`<button class="close" aria-label="إغلاق">×</button><h2 style="font-family:Lalezar;font-weight:400;margin:0">الإشعارات</h2>
+  ${n.length?`<ul class="nl">${n.map(a=>`<li><span><b>${esc(a.name)}</b><br>تحديث جديد: الإصدار ${esc(a.version)}</span><button class="btn s" data-open="${a.id}">عرض</button></li>`).join("")}</ul>`:'<p class="t">لا توجد تحديثات جديدة.</p>'}`);
+  document.querySelectorAll("[data-open]").forEach(b=>b.onclick=()=>openApp(b.dataset.open));
+};
+$("#auth").onclick=async()=>{
+  if(!auth)return toast("فعّل إعدادات Firebase أولاً");
+  try{user?await signOut(auth):await signInWithPopup(auth,new GoogleAuthProvider())}catch(e){toast("تعذّر تسجيل الدخول")}
+};
+
+/* لوحة الإدارة */
+$("#addb").onclick=()=>form(null);
+function form(a){
+  editing=a;
+  show(`<button class="close" aria-label="إغلاق">×</button><h2 style="font-family:Lalezar;font-weight:400;margin:0">${a?"تعديل":"إضافة"} تطبيق أو لعبة</h2>
+  <form id="f">
+  <label>الاسم<input type="text" name="name" required value="${esc(a?.name)}"></label>
+  <label>النوع<select name="type"><option value="app" ${a?.type=="app"?"selected":""}>تطبيق</option><option value="game" ${a?.type=="game"?"selected":""}>لعبة</option></select></label>
+  <label>الوصف<textarea name="desc" required>${esc(a?.desc)}</textarea></label>
+  <label>رقم الإصدار<input type="text" name="version" required placeholder="1.0.0" value="${esc(a?.version)}"></label>
+  <label>رابط ملف التحميل (APK)<input type="url" name="apk" required placeholder="https://github.com/…/releases/download/…" value="${esc(a?.apk)}"></label>
+  <label>ما الجديد في هذا الإصدار<textarea name="notes">${esc(a?.notes)}</textarea></label>
+  <label>الأيقونة${a?.icon?" (اتركها فارغة للإبقاء على الحالية)":""}<input type="file" name="icon" accept="image/*"></label>
+  <label>لقطات الشاشة${a?.shots?.length?" (اختيار صور جديدة يستبدل القديمة)":""}<input type="file" name="shots" accept="image/*" multiple></label>
+  <div class="row"><button class="btn" id="sv">${a?"حفظ":"نشر"}</button></div></form>`);
+  $("#f").onsubmit=save;
+}
+async function save(e){
+  e.preventDefault();const f=e.target,v=Object.fromEntries(new FormData(f)),btn=$("#sv");
+  btn.disabled=true;btn.textContent="جارٍ الحفظ…";
+  try{
+    const id=editing?.id||doc(collection(db,"apps")).id;
+    const data={name:v.name.trim(),type:v.type,desc:v.desc.trim(),version:v.version.trim(),apk:v.apk.trim(),notes:v.notes.trim(),
+      icon:editing?.icon||"",shots:editing?.shots||[],createdAt:editing?.createdAt||Date.now(),updatedAt:Date.now()};
+    const ic=f.icon.files[0];if(ic)data.icon=await shrink(ic,192,.85,"image/webp");
+    const sh=[...f.shots.files].slice(0,6);if(sh.length)data.shots=await Promise.all(sh.map(s=>shrink(s,720,.72,"image/jpeg")));
+    await setDoc(doc(db,"apps",id),data);
+    $("#dlg").close();toast("تم النشر ✔");
+    if(editing&&editing.version!=data.version)notify(id,data);
+  }catch(err){toast("فشل الحفظ: "+(err.code||err.message));btn.disabled=false;btn.textContent="حفظ"}
+}
+async function notify(id,a){ // إيميل لكل من حمّل التطبيق (اختياري عبر EmailJS)
+  if(!EMAILJS.key)return toast("التحديث ظهر للمتابعين داخل المتجر");
+  const s=await getDocs(query(collection(db,"users"),where("follows","array-contains",id)));let n=0;
+  for(const d of s.docs){const u=d.data();if(!u.email)continue;
+    await fetch("https://api.emailjs.com/api/v1.0/email/send",{method:"POST",headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({service_id:EMAILJS.service,template_id:EMAILJS.template,user_id:EMAILJS.key,
+      template_params:{to_email:u.email,to_name:u.name,app_name:a.name,version:a.version,notes:a.notes,link:location.href}})}).then(r=>r.ok&&n++).catch(()=>{});}
+  toast(`أُرسل إيميل التحديث إلى ${n} مستخدم`);
+}
+</script>
+</body>
+</html>
