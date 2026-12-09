@@ -3,8 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>متجر قاسم الصفدي – تطبيقات وألعاب مجانية للأندرويد</title>
-<meta name="description" content="متجر تطبيقات وألعاب أندرويد من المطوّر قاسم الصفدي. حمّل مجاناً، وسجّل بحساب جوجل لتصلك إشعارات التحديثات.">
+<title>متجر قاسم الصفدي – تطبيقات وألعاب أندرويد مجانية</title>
+<meta name="description" content="متجر قاسم الصفدي: متجر تطبيقات وألعاب أندرويد مجانية من المطوّر قاسم الصفدي. حمّل مجاناً، وسجّل بحساب جوجل لتصلك إشعارات التحديثات.">
+<meta name="keywords" content="متجر قاسم الصفدي, قاسم الصفدي, تطبيقات أندرويد مجانية, ألعاب أندرويد, ونس">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://vvgvmohahadbbb-cell.github.io/wnasa/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="متجر قاسم الصفدي">
+<meta property="og:description" content="تطبيقات وألعاب أندرويد مجانية من المطوّر قاسم الصفدي.">
+<meta property="og:url" content="https://vvgvmohahadbbb-cell.github.io/wnasa/">
+<meta property="og:image" content="https://vvgvmohahadbbb-cell.github.io/wnasa/dev.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"متجر قاسم الصفدي","alternateName":["قاسم الصفدي","Qasem Al-Safadi Store"],"url":"https://vvgvmohahadbbb-cell.github.io/wnasa/","inLanguage":"ar","author":{"@type":"Person","name":"قاسم الصفدي"}}</script>
 <meta name="theme-color" content="#0F4C47">
 <link rel="icon" href="dev.png">
 <link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
@@ -67,16 +76,33 @@ textarea{min-height:90px}
 #toast.on{opacity:1}
 .warn{background:#FFF3CD;border-radius:14px;padding:12px 16px;margin-top:16px}
 footer{text-align:center;color:var(--soft);padding:0 0 36px;font-size:15px}
+.hero{background:linear-gradient(120deg,#0F4C47,#1E9E8F,#0F4C47);background-size:220% 100%;animation:sh 14s ease-in-out infinite alternate;color:#fff;display:flex;align-items:center;justify-content:center;gap:18px;padding:22px 16px;text-align:start}
+.hero img{width:92px;height:92px;object-fit:cover;object-position:center top;border-radius:50%;background:var(--sun);animation:bob 3s ease-in-out infinite}
+.hero h2{margin:0;font:400 clamp(22px,5vw,34px)/1.3 "Lalezar","Tajawal",sans-serif}
+.hero p{margin:0;color:#D4F0EB}
+@keyframes sh{to{background-position:100% 0}}
+@keyframes bob{50%{transform:translateY(-8px)}}
+.cr{font-size:14px;font-weight:700;color:#B07F00}
+.card:hover .ico{transform:scale(1.08) rotate(-3deg)}.ico{transition:transform .2s}
+.sp{display:flex;gap:4px;margin:8px 0;direction:ltr;justify-content:flex-end}
+.sp button{background:none;border:0;font-size:34px;line-height:1;color:#C9D8D5;padding:2px;transition:transform .15s,color .15s}
+.sp button.on{color:var(--sun)}.sp button:active{transform:scale(1.35)}
+.st{color:#E0A800;letter-spacing:2px}
+.rf{display:grid;gap:8px;margin-top:8px}
+.rf .btn{justify-self:start}
+@media(max-width:600px){dialog{margin:auto auto 0;border-radius:26px 26px 0 0;width:100vw;animation:up .3s}}
+@keyframes up{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <header><div class="wrap">
-  <div class="dev"><img src="dev.png" alt="قاسم الصفدي"><div><b>قاسم الصفدي</b><small>مطوّر تطبيقات وألعاب</small></div></div>
+  <div class="dev"><img src="dev.png" alt="قاسم الصفدي"><div><b role="heading" aria-level="1">متجر قاسم الصفدي</b><small>المطوّر: قاسم الصفدي</small></div></div>
   <button class="hbtn" id="bell" hidden aria-label="الإشعارات">🔔<span class="badge" id="bn" hidden>0</span></button>
   <button class="hbtn" id="addb" hidden>+ إضافة</button>
   <button class="hbtn g" id="auth">دخول بجوجل</button>
 </div></header>
+<section class="hero"><img src="dev.png" alt=""><div><h2>أهلاً بك في متجر قاسم الصفدي</h2><p>تطبيقات وألعاب مجانية، حمّلها وقيّمها</p></div></section>
 
 <main class="wrap">
   <div id="cfgwarn" class="warn" hidden>الربط مع Firebase غير مفعّل بعد. ضع إعدادات مشروعك في أعلى السكربت (CONFIG).</div>
@@ -86,7 +112,7 @@ footer{text-align:center;color:var(--soft);padding:0 0 36px;font-size:15px}
     <button class="chip" data-f="app" aria-pressed="false">تطبيقات</button>
     <button class="chip" data-f="game" aria-pressed="false">ألعاب</button>
   </div>
-  <div class="grid" id="grid"></div>
+  <div class="grid" id="grid"><noscript><p class="empty">متجر قاسم الصفدي: تطبيقات وألعاب أندرويد مجانية. فعّل جافاسكربت لعرض التطبيقات.</p></noscript></div>
 </main>
 <footer>© قاسم الصفدي · كل التطبيقات مجانية</footer>
 
@@ -96,7 +122,7 @@ footer{text-align:center;color:var(--soft);padding:0 0 36px;font-size:15px}
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import {getAuth,GoogleAuthProvider,signInWithPopup,signOut,onAuthStateChanged} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import {getFirestore,collection,onSnapshot,doc,setDoc,deleteDoc,getDoc,getDocs,query,where,arrayUnion,arrayRemove} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import {getFirestore,collection,collectionGroup,onSnapshot,doc,setDoc,deleteDoc,getDoc,getDocs,query,where,arrayUnion,arrayRemove} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 /* ===== الإعدادات: الصق هنا إعدادات Firebase وإيميلك ===== */
 const CONFIG={apiKey:"AIzaSyA9SAr7bxy5SPNx0D633vX-PygOpTiCT7Y",authDomain:"h-6fb50.firebaseapp.com",projectId:"h-6fb50",appId:"1:803429842673:web:695f638d49a8e8221df350"};
@@ -107,10 +133,12 @@ const EMAILJS={service:"",template:"",key:""}; // اختياري: لإرسال �
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const toast=m=>{const t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove("on"),3200)};
-let apps=[],user=null,follows=[],filter="all",editing=null,db,auth;
+let apps=[],reviews=[],user=null,follows=[],filter="all",editing=null,db,auth;
 const isAdmin=()=>user&&ADMIN_EMAIL&&user.email===ADMIN_EMAIL;
 const seen=id=>localStorage.getItem("seen_"+id);
 const setSeen=a=>localStorage.setItem("seen_"+a.id,a.version);
+const rv=id=>reviews.filter(r=>r.appId==id);
+const avg=id=>{const l=rv(id);return l.length?l.reduce((t,r)=>t+r.stars,0)/l.length:0};
 const ico=a=>a.icon?`<img class="ico" src="${a.icon}" alt="">`:`<span class="ico">${esc((a.name||"؟")[0])}</span>`;
 const shrink=(file,max,q,type)=>new Promise(res=>{const r=new FileReader();r.onload=()=>{const i=new Image();i.onload=()=>{const k=Math.min(1,max/Math.max(i.width,i.height)),c=document.createElement("canvas");c.width=i.width*k;c.height=i.height*k;c.getContext("2d").drawImage(i,0,0,c.width,c.height);res(c.toDataURL(type,q))};i.src=r.result};r.readAsDataURL(file)});
 
@@ -118,6 +146,7 @@ if(!CONFIG.apiKey){$("#cfgwarn").hidden=false;$("#grid").innerHTML='<p class="em
 else{
   const fb=initializeApp(CONFIG);db=getFirestore(fb);auth=getAuth(fb);
   onSnapshot(collection(db,"apps"),s=>{apps=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.updatedAt||0)-(a.updatedAt||0));render();bell()});
+  onSnapshot(collectionGroup(db,"reviews"),s=>{reviews=s.docs.map(d=>({uid:d.id,appId:d.ref.parent.parent.id,...d.data()}));render();bell()},()=>{});
   onAuthStateChanged(auth,async u=>{
     user=u;follows=[];
     if(u){const d=await getDoc(doc(db,"users",u.uid));follows=d.exists()?d.data().follows||[]:[]}
@@ -130,7 +159,7 @@ else{
 function render(){
   const q=$("#q").value.trim().toLowerCase();
   const list=apps.filter(a=>(filter=="all"||a.type==filter)&&(!q||(a.name||"").toLowerCase().includes(q)));
-  $("#grid").innerHTML=list.length?list.map((a,i)=>`<button class="card" data-id="${a.id}" style="--i:${i}">${ico(a)}<span class="cn">${esc(a.name)}</span><span class="cm">${a.type=="game"?"لعبة":"تطبيق"} · ${esc(a.version)}</span></button>`).join(""):'<p class="empty">لا توجد نتائج.</p>';
+  $("#grid").innerHTML=list.length?list.map((a,i)=>`<button class="card" data-id="${a.id}" style="--i:${i}">${ico(a)}<span class="cn">${esc(a.name)}</span><span class="cm">${a.type=="game"?"لعبة":"تطبيق"} · ${esc(a.version)}</span><span class="cr">${rv(a.id).length?"★ "+avg(a.id).toFixed(1):"جديد"}</span></button>`).join(""):'<p class="empty">لا توجد نتائج.</p>';
 }
 $("#q").oninput=render;
 document.querySelectorAll(".chip").forEach(c=>c.onclick=()=>{filter=c.dataset.f;document.querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed",x==c));render()});
@@ -148,7 +177,8 @@ function openApp(id){
   ${a.notes?`<h3>الجديد في هذا الإصدار</h3><p class="t">${esc(a.notes)}</p>`:""}
   <div class="row"><button class="btn" id="dl">تحميل مجاناً</button>
   ${user?`<button class="btn s" id="fo">${follows.includes(id)?"إيقاف إشعارات التحديث":"أبلغني بالتحديثات"}</button>`:""}
-  ${isAdmin()?`<button class="btn s" id="ed">تعديل</button><button class="btn d" id="rm">حذف</button>`:""}</div>`);
+  ${isAdmin()?`<button class="btn s" id="ed">تعديل</button><button class="btn d" id="rm">حذف</button>`:""}</div>${revHTML(id)}`);
+  wireRev(id);
   $("#dl").onclick=async()=>{
     if(a.apk)window.open(a.apk,"_blank","noopener");else toast("رابط التحميل غير متوفر بعد");
     if(user&&!follows.includes(id))await follow(id,true);
@@ -157,6 +187,19 @@ function openApp(id){
   if($("#fo"))$("#fo").onclick=async()=>{await follow(id,!follows.includes(id));openApp(id)};
   if($("#ed"))$("#ed").onclick=()=>form(a);
   if($("#rm"))$("#rm").onclick=async()=>{if(confirm("حذف «"+a.name+"» نهائياً؟")){await deleteDoc(doc(db,"apps",id));$("#dlg").close();toast("تم الحذف")}};
+}
+function revHTML(id){
+  const l=rv(id).sort((a,b)=>b.at-a.at),m=user&&l.find(r=>r.uid==user.uid);
+  return `<h3>التقييمات${l.length?` · ★ ${avg(id).toFixed(1)} (${l.length})`:""}</h3>
+  ${user?`<div class="rf"><div class="sp" id="sp">${[1,2,3,4,5].map(i=>`<button type="button" data-s="${i}" class="${m&&m.stars>=i?"on":""}" aria-label="${i} نجوم">★</button>`).join("")}</div><textarea id="rt" maxlength="300" placeholder="اكتب رأيك بأدب (اختياري)">${esc(m?.text)}</textarea><button class="btn s" id="rs">${m?"تحديث تقييمي":"إرسال التقييم"}</button></div>`:'<p class="t">سجّل دخولك بجوجل لتقيّم التطبيق.</p>'}
+  <ul class="nl">${l.map(r=>`<li><span><b>${esc(r.name)}</b> <span class="st">${"★".repeat(r.stars)}</span><br>${esc(r.text)}</span>${isAdmin()||(user&&r.uid==user.uid)?`<button class="btn d" data-del="${r.uid}">حذف</button>`:""}</li>`).join("")}</ul>`;
+}
+function wireRev(id){
+  const l=rv(id),m=user&&l.find(r=>r.uid==user.uid);let pick=m?.stars||0;
+  document.querySelectorAll("#sp button").forEach(b=>b.onclick=()=>{pick=+b.dataset.s;document.querySelectorAll("#sp button").forEach(x=>x.classList.toggle("on",+x.dataset.s<=pick))});
+  if($("#rs"))$("#rs").onclick=async()=>{if(!pick)return toast("اختر عدد النجوم أولاً");
+    try{await setDoc(doc(db,"apps",id,"reviews",user.uid),{stars:pick,text:$("#rt").value.trim().slice(0,300),name:user.displayName||"مستخدم",at:Date.now()});toast("شكراً لتقييمك");setTimeout(()=>openApp(id),500)}catch(e){toast("تعذّر الإرسال")}};
+  document.querySelectorAll("[data-del]").forEach(b=>b.onclick=async()=>{if(confirm("حذف هذا التقييم؟")){await deleteDoc(doc(db,"apps",id,"reviews",b.dataset.del));toast("تم الحذف");setTimeout(()=>openApp(id),500)}});
 }
 async function follow(id,on){
   follows=on?[...new Set([...follows,id])]:follows.filter(x=>x!=id);
