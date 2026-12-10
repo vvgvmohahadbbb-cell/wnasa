@@ -16,6 +16,9 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"متجر قاسم الصفدي","alternateName":["قاسم الصفدي","Qasem Al-Safadi Store"],"url":"https://vvgvmohahadbbb-cell.github.io/wnasa/","inLanguage":"ar","author":{"@type":"Person","name":"قاسم الصفدي"}}</script>
 <meta name="theme-color" content="#0F4C47">
 <link rel="icon" href="dev.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<script>document.documentElement.dataset.theme=localStorage.getItem("theme")||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light")</script>
 <link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 :root{--ink:#10302D;--soft:#4F6F6B;--bg:#F1F7F6;--card:#fff;--teal:#0F4C47;--teal2:#1E9E8F;--sun:#F7C52D;--blue:#3F6FA8;--line:#D6E6E3;box-sizing:border-box}
@@ -90,7 +93,7 @@ footer{text-align:center;color:var(--soft);padding:0 0 36px;font-size:15px}
 .st{color:#E0A800;letter-spacing:2px}
 .rf{display:grid;gap:8px;margin-top:8px}
 .rf .btn{justify-self:start}
-@media(max-width:600px){dialog{margin:auto auto 0;border-radius:26px 26px 0 0;width:100vw;animation:up .3s}}
+@media(max-width:600px){dialog[open]{margin:auto 0 0;border-radius:26px 26px 0 0;width:100%;max-width:100%;animation:up .38s cubic-bezier(.2,.9,.3,1)}}
 @keyframes up{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
 [hidden]{display:none!important}
 .card{box-shadow:0 2px 10px #0f4c4712}
@@ -100,16 +103,69 @@ footer{text-align:center;color:var(--soft);padding:0 0 36px;font-size:15px}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
 .stats div{background:var(--bg);border-radius:16px;padding:12px 6px;text-align:center;font-size:14px}
 .stats b{display:block;font:400 30px/1.2 "Lalezar",sans-serif;color:var(--teal)}
+html,body{overflow-x:hidden}
+header .wrap{flex-wrap:wrap}
+.dev{flex:1 1 180px}
+.dev b{font-size:clamp(18px,5.4vw,24px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dev small{white-space:nowrap}
+.hbtn{white-space:nowrap;display:inline-flex;align-items:center;gap:8px}
+.uimg{width:26px;height:26px}
+.bar{display:flex;gap:8px;width:100%;padding-bottom:4px}
+.bar:not(:has(button:not([hidden]))){display:none}
+header{animation:drop .6s cubic-bezier(.2,.9,.3,1) both;box-shadow:0 4px 18px #0f4c4733}
+@keyframes drop{from{transform:translateY(-100%)}}
+.hero{position:relative;overflow:hidden}
+.hero::before,.hero::after{content:"";position:absolute;border-radius:50%;background:#ffffff14;animation:fl 9s ease-in-out infinite alternate}
+.hero::before{width:190px;height:190px;inset-block-start:-70px;inset-inline-start:6%}
+.hero::after{width:120px;height:120px;inset-block-end:-40px;inset-inline-end:10%;animation-delay:-4s}
+@keyframes fl{to{transform:translate(26px,20px) scale(1.18)}}
+.hero>*{position:relative;z-index:1}
+.hero>div{animation:up2 .8s .15s cubic-bezier(.2,.9,.3,1) both}
+@keyframes up2{from{opacity:0;transform:translateY(18px)}}
+.btn{position:relative;overflow:hidden;transition:transform .15s,background .15s}
+.btn::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,#ffffff55 50%,transparent 70%);transform:translateX(130%);transition:transform .6s}
+.btn:hover::after{transform:translateX(-130%)}
+.btn:active,.card:active{transform:scale(.96)}
+#dl{animation:glow 2.4s ease-in-out infinite}
+@keyframes glow{50%{box-shadow:0 0 0 9px #1e9e8f26}}
+.card.sk{height:176px;pointer-events:none;background:linear-gradient(90deg,#fff 25%,#E1EFEC 50%,#fff 75%);background-size:200% 100%;animation:sk 1.2s linear infinite}
+@keyframes sk{to{background-position:-200% 0}}
+dialog::backdrop{backdrop-filter:blur(4px)}
+.shots img{animation:in .5s both}
+.shots img:nth-child(2){animation-delay:.08s}.shots img:nth-child(3){animation-delay:.16s}.shots img:nth-child(4){animation-delay:.24s}
+.sp button.on{animation:pk .4s}
+@keyframes pk{50%{transform:scale(1.45) rotate(14deg)}}
+.nl li{animation:in .4s both}
+#toast{transform:translateY(16px);transition:opacity .25s,transform .25s}
+#toast.on{transform:none}
+.vid{position:relative;padding-top:56.25%;border-radius:16px;overflow:hidden;margin:6px 0 12px;background:#000}
+.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.info{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;margin:12px 0}
+.info div{background:var(--bg);border-radius:14px;padding:8px;text-align:center;font-size:14px;color:var(--soft)}
+.info b{display:block;color:var(--ink);font-size:16px}
+.rp{display:block;margin-top:6px;padding:8px 12px;border-radius:12px;background:var(--card);border-inline-start:4px solid var(--teal2);font-size:15px}
+.ra{display:flex;gap:6px;flex-wrap:wrap}
+[data-theme=dark]{--ink:#E8F4F2;--soft:#A3BEBA;--bg:#0B1514;--card:#142427;--line:#244246}
+[data-theme=dark] :is(.tools input,.chip,.tools select,input[type=text],input[type=url],select,textarea,.btn.s,.btn.d){background:var(--card);color:var(--ink)}
+[data-theme=dark] .btn.s{color:var(--teal2)}
+[data-theme=dark] .chip[aria-pressed=true]{background:var(--teal2);border-color:var(--teal2);color:#fff}
+[data-theme=dark] #soon .card{background:#142427b0}
+[data-theme=dark] .card.sk{background:linear-gradient(90deg,#142427 25%,#1D3438 50%,#142427 75%);background-size:200% 100%}
+[data-theme=dark] :is(.stats div,.nl li,.info div){background:#0B1514}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <header><div class="wrap">
   <div class="dev"><img src="dev.png" alt="قاسم الصفدي"><div><b role="heading" aria-level="1">متجر قاسم الصفدي</b><small>المطوّر: قاسم الصفدي</small></div></div>
-  <button class="hbtn" id="bell" hidden aria-label="الإشعارات">🔔<span class="badge" id="bn" hidden>0</span></button>
-  <button class="hbtn" id="stb" hidden>الإحصائيات</button>
-  <button class="hbtn" id="addb" hidden>+ إضافة</button>
+  <button class="hbtn" id="tg" aria-label="الوضع الليلي">🌙</button>
   <button class="hbtn g" id="auth">دخول بجوجل</button>
+  <div class="bar">
+    <button class="hbtn" id="inst" hidden>تثبيت التطبيق</button>
+    <button class="hbtn" id="bell" hidden aria-label="الإشعارات">🔔<span class="badge" id="bn" hidden>0</span></button>
+    <button class="hbtn" id="stb" hidden>الإحصائيات</button>
+    <button class="hbtn" id="addb" hidden>+ إضافة</button>
+  </div>
 </div></header>
 <section class="hero"><img src="dev.png" alt=""><div><h2>تطبيقاتي وألعابي</h2><p>من تطوير قاسم الصفدي · الكل مجاني</p></div></section>
 
@@ -122,7 +178,7 @@ footer{text-align:center;color:var(--soft);padding:0 0 36px;font-size:15px}
     <button class="chip" data-f="game" aria-pressed="false">ألعاب</button>
     <select id="srt" aria-label="ترتيب"><option value="new">الأحدث</option><option value="dl">الأكثر تحميلاً</option><option value="rate">الأعلى تقييماً</option></select>
   </div>
-  <div class="grid" id="grid"><noscript><p class="empty">متجر قاسم الصفدي: تطبيقات وألعاب أندرويد مجانية. فعّل جافاسكربت لعرض التطبيقات.</p></noscript></div>
+  <div class="grid" id="grid"><div class="card sk"></div><div class="card sk"></div><div class="card sk"></div><div class="card sk"></div><div class="card sk"></div><div class="card sk"></div><noscript><p class="empty">متجر قاسم الصفدي: تطبيقات وألعاب أندرويد مجانية. فعّل جافاسكربت لعرض التطبيقات.</p></noscript></div>
   <h2 class="sec" id="soonh" hidden>قريباً</h2>
   <div class="grid" id="soon" hidden></div>
 </main>
@@ -145,6 +201,15 @@ const EMAILJS={service:"",template:"",key:""}; // اختياري: لإرسال �
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const toast=m=>{const t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove("on"),3200)};
+if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+let ip;addEventListener("beforeinstallprompt",e=>{e.preventDefault();ip=e;$("#inst").hidden=false});
+$("#inst").onclick=async()=>{ip.prompt();await ip.userChoice;$("#inst").hidden=true};
+const dk=()=>document.documentElement.dataset.theme=="dark";
+$("#tg").textContent=dk()?"☀":"🌙";
+$("#tg").onclick=()=>{const n=dk()?"light":"dark";document.documentElement.dataset.theme=n;localStorage.setItem("theme",n);$("#tg").textContent=dk()?"☀":"🌙"};
+const vid=a=>{const m=(a.yt||"").match(/(?:v=|youtu\.be\/|shorts\/|embed\/)([\w-]{11})/);return m?`<div class="vid"><iframe src="https://www.youtube-nocookie.com/embed/${m[1]}" title="فيديو" loading="lazy" allowfullscreen></iframe></div>`:""};
+const infoH=a=>{const c=[["الحجم",a.size],["آخر تحديث",a.updatedAt&&new Date(a.updatedAt).toLocaleDateString("ar")],["أندرويد",a.minand&&a.minand+" فما فوق"]].filter(x=>x[1]);return c.length?`<div class="info">${c.map(x=>`<div><b>${esc(x[1])}</b>${x[0]}</div>`).join("")}</div>`:""};
+let deep=0;function openDeep(){if(deep)return;const p=new URLSearchParams(location.search).get("app");if(p&&apps.some(x=>x.id==p)){deep=1;openApp(p)}}
 let counts={},sort="new",apps=[],reviews=[],user=null,follows=[],filter="all",editing=null,db,auth;
 const isAdmin=()=>user&&ADMIN_EMAIL&&user.email===ADMIN_EMAIL;
 const seen=id=>localStorage.getItem("seen_"+id);
@@ -157,7 +222,7 @@ const shrink=(file,max,q,type)=>new Promise(res=>{const r=new FileReader();r.onl
 if(!CONFIG.apiKey){$("#cfgwarn").hidden=false;$("#grid").innerHTML='<p class="empty">لا توجد تطبيقات بعد.</p>'}
 else{
   const fb=initializeApp(CONFIG);db=getFirestore(fb);auth=getAuth(fb);
-  onSnapshot(collection(db,"apps"),s=>{apps=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.updatedAt||0)-(a.updatedAt||0));render();bell()});
+  onSnapshot(collection(db,"apps"),s=>{apps=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.updatedAt||0)-(a.updatedAt||0));render();bell();openDeep()});
   onSnapshot(collectionGroup(db,"reviews"),s=>{reviews=s.docs.map(d=>({uid:d.id,appId:d.ref.parent.parent.id,...d.data()}));render();bell()},()=>{});
   onSnapshot(collection(db,"counts"),s=>{counts={};s.docs.forEach(d=>counts[d.id]=d.data().n||0);render()},()=>{});
   const first=!localStorage.getItem("vis");localStorage.setItem("vis","1");
@@ -188,17 +253,18 @@ $("#q").oninput=render;
 document.querySelectorAll(".chip").forEach(c=>c.onclick=()=>{filter=c.dataset.f;document.querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed",x==c));render()});
 $("main").onclick=e=>{const c=e.target.closest(".card");if(c)openApp(c.dataset.id)};
 const show=h=>{$("#dbody").innerHTML=h;if(!$("#dlg").open)$("#dlg").showModal()};
+$("#dlg").onclose=()=>history.replaceState(null,"",location.pathname);
 $("#dlg").onclick=e=>{if(e.target==$("#dlg")||e.target.closest(".close"))$("#dlg").close()};
 
 function openApp(id){
-  const a=apps.find(x=>x.id==id);if(!a)return;
+  const a=apps.find(x=>x.id==id);if(!a)return;history.replaceState(null,"","?app="+id);
   if(follows.includes(id))setSeen(a);bell();
   show(`<button class="close" aria-label="إغلاق">×</button>
   <div class="top">${ico(a)}<div><h2>${esc(a.name)}</h2><p>${a.type=="game"?"لعبة":"تطبيق"}${a.status=="soon"?" · قريباً":" · الإصدار "+esc(a.version)+" · "+(counts[id]||0)+" تحميل"}</p></div></div>
   <div class="shots">${(a.shots||[]).map(s=>`<img src="${s}" alt="لقطة شاشة">`).join("")}</div>
-  <h3>الوصف</h3><p class="t">${esc(a.desc)}</p>
+  ${vid(a)}${infoH(a)}<h3>الوصف</h3><p class="t">${esc(a.desc)}</p>
   ${a.notes?`<h3>الجديد في هذا الإصدار</h3><p class="t">${esc(a.notes)}</p>`:""}
-  <div class="row">${a.status=="soon"?`<button class="btn" disabled>قريباً</button>`:`<button class="btn" id="dl">تحميل مجاناً</button>`}
+  <div class="row">${a.status=="soon"?`<button class="btn" disabled>قريباً</button>`:`<button class="btn" id="dl">تحميل مجاناً</button>`}<button class="btn s" id="sh">مشاركة</button>
   ${user?`<button class="btn s" id="fo">${follows.includes(id)?"إيقاف إشعارات التحديث":"أبلغني بالتحديثات"}</button>`:""}
   ${isAdmin()?`<button class="btn s" id="ed">تعديل</button><button class="btn d" id="rm">حذف</button>`:""}</div>${a.status=="soon"?"":revHTML(id)}`);
   wireRev(id);
@@ -208,6 +274,7 @@ function openApp(id){
     else if(!user)toast("سجّل دخولك بجوجل لتصلك إشعارات التحديثات");
   };
   if($("#fo"))$("#fo").onclick=async()=>{await follow(id,!follows.includes(id));openApp(id)};
+  $("#sh").onclick=async()=>{const u=location.origin+location.pathname+"?app="+id;try{if(navigator.share)await navigator.share({title:a.name,url:u});else{await navigator.clipboard.writeText(u);toast("تم نسخ الرابط")}}catch(e){}};
   if($("#ed"))$("#ed").onclick=()=>form(a);
   if($("#rm"))$("#rm").onclick=async()=>{if(confirm("حذف «"+a.name+"» نهائياً؟")){await deleteDoc(doc(db,"apps",id));$("#dlg").close();toast("تم الحذف")}};
 }
@@ -215,13 +282,15 @@ function revHTML(id){
   const l=rv(id).sort((a,b)=>b.at-a.at),m=user&&l.find(r=>r.uid==user.uid);
   return `<h3>التقييمات${l.length?` · ★ ${avg(id).toFixed(1)} (${l.length})`:""}</h3>
   ${user?`<div class="rf"><div class="sp" id="sp">${[1,2,3,4,5].map(i=>`<button type="button" data-s="${i}" class="${m&&m.stars>=i?"on":""}" aria-label="${i} نجوم">★</button>`).join("")}</div><textarea id="rt" maxlength="300" placeholder="اكتب رأيك بأدب (اختياري)">${esc(m?.text)}</textarea><button class="btn s" id="rs">${m?"تحديث تقييمي":"إرسال التقييم"}</button></div>`:'<p class="t">سجّل دخولك بجوجل لتقيّم التطبيق.</p>'}
-  <ul class="nl">${l.map(r=>`<li><span><b>${esc(r.name)}</b> <span class="st">${"★".repeat(r.stars)}</span><br>${esc(r.text)}</span>${isAdmin()||(user&&r.uid==user.uid)?`<button class="btn d" data-del="${r.uid}">حذف</button>`:""}</li>`).join("")}</ul>`;
+  <ul class="nl">${l.map(r=>`<li><span><b>${esc(r.name)}</b> <span class="st">${"★".repeat(r.stars)}</span><br>${esc(r.text)}${r.reply?`<span class="rp"><b>رد المطوّر:</b> ${esc(r.reply)}</span>`:""}</span><span class="ra">${isAdmin()?`<button class="btn s" data-rp="${r.uid}">رد</button><button class="btn d" data-ban="${r.uid}">حظر</button>`:""}${isAdmin()||(user&&r.uid==user.uid)?`<button class="btn d" data-del="${r.uid}">حذف</button>`:""}</span></li>`).join("")}</ul>`;
 }
 function wireRev(id){
   const l=rv(id),m=user&&l.find(r=>r.uid==user.uid);let pick=m?.stars||0;
   document.querySelectorAll("#sp button").forEach(b=>b.onclick=()=>{pick=+b.dataset.s;document.querySelectorAll("#sp button").forEach(x=>x.classList.toggle("on",+x.dataset.s<=pick))});
   if($("#rs"))$("#rs").onclick=async()=>{if(!pick)return toast("اختر عدد النجوم أولاً");
-    try{await setDoc(doc(db,"apps",id,"reviews",user.uid),{stars:pick,text:$("#rt").value.trim().slice(0,300),name:user.displayName||"مستخدم",at:Date.now()});toast("شكراً لتقييمك");setTimeout(()=>openApp(id),500)}catch(e){toast("تعذّر الإرسال")}};
+    try{await setDoc(doc(db,"apps",id,"reviews",user.uid),{stars:pick,text:$("#rt").value.trim().slice(0,300),name:user.displayName||"مستخدم",at:Date.now()},{merge:true});toast("شكراً لتقييمك");setTimeout(()=>openApp(id),500)}catch(e){toast("تعذّر الإرسال (قد تكون محظوراً من التقييم)")}};
+  document.querySelectorAll("[data-rp]").forEach(b=>b.onclick=async()=>{const t=prompt("اكتب ردك:",l.find(r=>r.uid==b.dataset.rp)?.reply||"");if(t===null)return;await setDoc(doc(db,"apps",id,"reviews",b.dataset.rp),{reply:t.trim().slice(0,300),replyAt:Date.now()},{merge:true});setTimeout(()=>openApp(id),500)});
+  document.querySelectorAll("[data-ban]").forEach(b=>b.onclick=async()=>{const r=l.find(x=>x.uid==b.dataset.ban);if(!confirm("حظر "+r.name+" من التقييم وحذف تقييمه؟"))return;await setDoc(doc(db,"banned",r.uid),{name:r.name,at:Date.now()});await deleteDoc(doc(db,"apps",id,"reviews",r.uid));toast("تم الحظر");setTimeout(()=>openApp(id),500)});
   document.querySelectorAll("[data-del]").forEach(b=>b.onclick=async()=>{if(confirm("حذف هذا التقييم؟")){await deleteDoc(doc(db,"apps",id,"reviews",b.dataset.del));toast("تم الحذف");setTimeout(()=>openApp(id),500)}});
 }
 async function follow(id,on){
@@ -245,16 +314,18 @@ $("#auth").onclick=async()=>{
   try{user?await signOut(auth):await signInWithPopup(auth,new GoogleAuthProvider())}catch(e){toast("تعذّر تسجيل الدخول")}
 };
 
+function countUp(){document.querySelectorAll("[data-n]").forEach(el=>{const n=+el.dataset.n,t0=performance.now();(function f(t){const p=Math.min(1,(t-t0)/900);el.textContent=Math.round(n*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)})(t0)})}
 /* الإحصائيات */
 $("#stb").onclick=async()=>{
   show('<button class="close" aria-label="إغلاق">×</button><p class="t">جارٍ التحميل…</p>');
   try{
-    const [st,us]=await Promise.all([getDoc(doc(db,"stats","site")),getDocs(collection(db,"users"))]),x=st.exists()?st.data():{};
+    const [st,us,bn]=await Promise.all([getDoc(doc(db,"stats","site")),getDocs(collection(db,"users")),getDocs(collection(db,"banned"))]),x=st.exists()?st.data():{};
     const rows=[...apps].sort((a,b)=>(counts[b.id]||0)-(counts[a.id]||0)).map(a=>`<li><span><b>${esc(a.name)}</b><br>${counts[a.id]||0} تحميل · ${rv(a.id).length?"★ "+avg(a.id).toFixed(1)+" ("+rv(a.id).length+")":"بدون تقييم"}</span></li>`).join("");
     const last=us.docs.map(d=>d.data()).sort((a,b)=>(b.last||0)-(a.last||0)).slice(0,15).map(u=>`<li><span>${esc(u.name)}<br><small>${esc(u.email)}</small></span></li>`).join("");
     show(`<button class="close" aria-label="إغلاق">×</button><h2 style="font-family:Lalezar;font-weight:400;margin:0">الإحصائيات</h2>
-    <div class="stats"><div><b>${x.visits||0}</b>زيارة</div><div><b>${x.uniq||0}</b>زائر (جهاز)</div><div><b>${us.size}</b>سجّلوا دخول</div></div>
-    <h3>التطبيقات</h3><ul class="nl">${rows||"<li>لا يوجد</li>"}</ul><h3>آخر من سجّل دخول</h3><ul class="nl">${last||"<li>لا يوجد</li>"}</ul>`);
+    <div class="stats"><div><b data-n="${x.visits||0}">0</b>زيارة</div><div><b data-n="${x.uniq||0}">0</b>زائر (جهاز)</div><div><b data-n="${us.size}">0</b>سجّلوا دخول</div></div>
+    <h3>التطبيقات</h3><ul class="nl">${rows||"<li>لا يوجد</li>"}</ul><h3>آخر من سجّل دخول</h3><ul class="nl">${last||"<li>لا يوجد</li>"}</ul>${bn.size?`<h3>المحظورون من التقييم</h3><ul class="nl">${bn.docs.map(d=>`<li><span>${esc(d.data().name)}</span><button class="btn s" data-ub="${d.id}">رفع الحظر</button></li>`).join("")}</ul>`:""}`);countUp();
+    document.querySelectorAll("[data-ub]").forEach(b=>b.onclick=async()=>{await deleteDoc(doc(db,"banned",b.dataset.ub));$("#stb").click()});
   }catch(e){show('<button class="close">×</button><p class="t">تعذّر تحميل الإحصائيات. تأكد من القواعد.</p>')}
 };
 
@@ -270,6 +341,9 @@ function form(a){
   <label>الوصف<textarea name="desc" required>${esc(a?.desc)}</textarea></label>
   <label>رقم الإصدار<input type="text" name="version" placeholder="1.0.0" value="${esc(a?.version)}"></label>
   <label>رابط ملف التحميل (APK)<input type="url" name="apk" placeholder="https://github.com/…/releases/download/…" value="${esc(a?.apk)}"></label>
+  <label>الحجم (اختياري)<input type="text" name="size" placeholder="45 MB" value="${esc(a?.size)}"></label>
+  <label>أقل إصدار أندرويد (اختياري)<input type="text" name="minand" placeholder="8.0" value="${esc(a?.minand)}"></label>
+  <label>رابط فيديو يوتيوب (اختياري)<input type="url" name="yt" placeholder="https://youtu.be/..." value="${esc(a?.yt)}"></label>
   <label>ما الجديد في هذا الإصدار<textarea name="notes">${esc(a?.notes)}</textarea></label>
   <label>الأيقونة${a?.icon?" (اتركها فارغة للإبقاء على الحالية)":""}<input type="file" name="icon" accept="image/*"></label>
   <label>لقطات الشاشة${a?.shots?.length?" (اختيار صور جديدة يستبدل القديمة)":""}<input type="file" name="shots" accept="image/*" multiple></label>
@@ -282,7 +356,7 @@ async function save(e){
   btn.disabled=true;btn.textContent="جارٍ الحفظ…";
   try{
     const id=editing?.id||doc(collection(db,"apps")).id;
-    const data={name:v.name.trim(),type:v.type,status:v.status,desc:v.desc.trim(),version:v.version.trim(),apk:v.apk.trim(),notes:v.notes.trim(),
+    const data={name:v.name.trim(),type:v.type,status:v.status,desc:v.desc.trim(),version:v.version.trim(),apk:v.apk.trim(),notes:v.notes.trim(),yt:(v.yt||"").trim(),size:(v.size||"").trim(),minand:(v.minand||"").trim(),
       icon:editing?.icon||"",shots:editing?.shots||[],createdAt:editing?.createdAt||Date.now(),updatedAt:Date.now()};
     const ic=f.icon.files[0];if(ic)data.icon=await shrink(ic,192,.85,"image/webp");
     const sh=[...f.shots.files].slice(0,6);if(sh.length)data.shots=await Promise.all(sh.map(s=>shrink(s,720,.72,"image/jpeg")));
