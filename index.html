@@ -92,6 +92,14 @@ footer{text-align:center;color:var(--soft);padding:0 0 36px;font-size:15px}
 .rf .btn{justify-self:start}
 @media(max-width:600px){dialog{margin:auto auto 0;border-radius:26px 26px 0 0;width:100vw;animation:up .3s}}
 @keyframes up{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+[hidden]{display:none!important}
+.card{box-shadow:0 2px 10px #0f4c4712}
+#soon .card{border:2px dashed var(--teal2);background:#ffffffb0}
+.sec{font:400 28px "Lalezar","Tajawal",sans-serif;margin:8px 0 0}
+.tools select{width:auto;padding:9px 16px;border-radius:999px;border:2px solid var(--line);background:#fff;font-weight:700}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
+.stats div{background:var(--bg);border-radius:16px;padding:12px 6px;text-align:center;font-size:14px}
+.stats b{display:block;font:400 30px/1.2 "Lalezar",sans-serif;color:var(--teal)}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -99,10 +107,11 @@ footer{text-align:center;color:var(--soft);padding:0 0 36px;font-size:15px}
 <header><div class="wrap">
   <div class="dev"><img src="dev.png" alt="قاسم الصفدي"><div><b role="heading" aria-level="1">متجر قاسم الصفدي</b><small>المطوّر: قاسم الصفدي</small></div></div>
   <button class="hbtn" id="bell" hidden aria-label="الإشعارات">🔔<span class="badge" id="bn" hidden>0</span></button>
+  <button class="hbtn" id="stb" hidden>الإحصائيات</button>
   <button class="hbtn" id="addb" hidden>+ إضافة</button>
   <button class="hbtn g" id="auth">دخول بجوجل</button>
 </div></header>
-<section class="hero"><img src="dev.png" alt=""><div><h2>أهلاً بك في متجر قاسم الصفدي</h2><p>تطبيقات وألعاب مجانية، حمّلها وقيّمها</p></div></section>
+<section class="hero"><img src="dev.png" alt=""><div><h2>تطبيقاتي وألعابي</h2><p>من تطوير قاسم الصفدي · الكل مجاني</p></div></section>
 
 <main class="wrap">
   <div id="cfgwarn" class="warn" hidden>الربط مع Firebase غير مفعّل بعد. ضع إعدادات مشروعك في أعلى السكربت (CONFIG).</div>
@@ -111,8 +120,11 @@ footer{text-align:center;color:var(--soft);padding:0 0 36px;font-size:15px}
     <button class="chip" data-f="all" aria-pressed="true">الكل</button>
     <button class="chip" data-f="app" aria-pressed="false">تطبيقات</button>
     <button class="chip" data-f="game" aria-pressed="false">ألعاب</button>
+    <select id="srt" aria-label="ترتيب"><option value="new">الأحدث</option><option value="dl">الأكثر تحميلاً</option><option value="rate">الأعلى تقييماً</option></select>
   </div>
   <div class="grid" id="grid"><noscript><p class="empty">متجر قاسم الصفدي: تطبيقات وألعاب أندرويد مجانية. فعّل جافاسكربت لعرض التطبيقات.</p></noscript></div>
+  <h2 class="sec" id="soonh" hidden>قريباً</h2>
+  <div class="grid" id="soon" hidden></div>
 </main>
 <footer>© قاسم الصفدي · كل التطبيقات مجانية</footer>
 
@@ -122,7 +134,7 @@ footer{text-align:center;color:var(--soft);padding:0 0 36px;font-size:15px}
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import {getAuth,GoogleAuthProvider,signInWithPopup,signOut,onAuthStateChanged} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import {getFirestore,collection,collectionGroup,onSnapshot,doc,setDoc,deleteDoc,getDoc,getDocs,query,where,arrayUnion,arrayRemove} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import {getFirestore,collection,collectionGroup,onSnapshot,doc,setDoc,deleteDoc,getDoc,getDocs,query,where,arrayUnion,arrayRemove,increment} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 /* ===== الإعدادات: الصق هنا إعدادات Firebase وإيميلك ===== */
 const CONFIG={apiKey:"AIzaSyA9SAr7bxy5SPNx0D633vX-PygOpTiCT7Y",authDomain:"h-6fb50.firebaseapp.com",projectId:"h-6fb50",appId:"1:803429842673:web:695f638d49a8e8221df350"};
@@ -133,7 +145,7 @@ const EMAILJS={service:"",template:"",key:""}; // اختياري: لإرسال �
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const toast=m=>{const t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove("on"),3200)};
-let apps=[],reviews=[],user=null,follows=[],filter="all",editing=null,db,auth;
+let counts={},sort="new",apps=[],reviews=[],user=null,follows=[],filter="all",editing=null,db,auth;
 const isAdmin=()=>user&&ADMIN_EMAIL&&user.email===ADMIN_EMAIL;
 const seen=id=>localStorage.getItem("seen_"+id);
 const setSeen=a=>localStorage.setItem("seen_"+a.id,a.version);
@@ -147,23 +159,34 @@ else{
   const fb=initializeApp(CONFIG);db=getFirestore(fb);auth=getAuth(fb);
   onSnapshot(collection(db,"apps"),s=>{apps=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.updatedAt||0)-(a.updatedAt||0));render();bell()});
   onSnapshot(collectionGroup(db,"reviews"),s=>{reviews=s.docs.map(d=>({uid:d.id,appId:d.ref.parent.parent.id,...d.data()}));render();bell()},()=>{});
+  onSnapshot(collection(db,"counts"),s=>{counts={};s.docs.forEach(d=>counts[d.id]=d.data().n||0);render()},()=>{});
+  const first=!localStorage.getItem("vis");localStorage.setItem("vis","1");
+  if(!sessionStorage.getItem("v")){sessionStorage.setItem("v","1");setDoc(doc(db,"stats","site"),{visits:increment(1),uniq:increment(first?1:0)},{merge:true}).catch(()=>{})}
   onAuthStateChanged(auth,async u=>{
     user=u;follows=[];
+    if(u)setDoc(doc(db,"users",u.uid),{email:u.email,name:u.displayName||"",last:Date.now()},{merge:true}).catch(()=>{});
     if(u){const d=await getDoc(doc(db,"users",u.uid));follows=d.exists()?d.data().follows||[]:[]}
     $("#auth").innerHTML=u?`<img class="uimg" src="${esc(u.photoURL||"dev.png")}" alt=""> خروج`:"دخول بجوجل";
-    $("#bell").hidden=!u;$("#addb").hidden=!isAdmin();bell();
+    $("#bell").hidden=!u;$("#addb").hidden=$("#stb").hidden=!isAdmin();bell();
   });
 }
 
 /* الواجهة */
+const cardH=(a,i,soon)=>`<button class="card" data-id="${a.id}" style="--i:${i}">${ico(a)}<span class="cn">${esc(a.name)}</span><span class="cm">${a.type=="game"?"لعبة":"تطبيق"}${soon?"":" · "+esc(a.version)}</span><span class="cr">${soon?"قريباً":(rv(a.id).length?"★ "+avg(a.id).toFixed(1)+" · ":"")+(counts[a.id]||0)+" تحميل"}</span></button>`;
 function render(){
   const q=$("#q").value.trim().toLowerCase();
-  const list=apps.filter(a=>(filter=="all"||a.type==filter)&&(!q||(a.name||"").toLowerCase().includes(q)));
-  $("#grid").innerHTML=list.length?list.map((a,i)=>`<button class="card" data-id="${a.id}" style="--i:${i}">${ico(a)}<span class="cn">${esc(a.name)}</span><span class="cm">${a.type=="game"?"لعبة":"تطبيق"} · ${esc(a.version)}</span><span class="cr">${rv(a.id).length?"★ "+avg(a.id).toFixed(1):"جديد"}</span></button>`).join(""):'<p class="empty">لا توجد نتائج.</p>';
+  const all=apps.filter(a=>(filter=="all"||a.type==filter)&&(!q||(a.name||"").toLowerCase().includes(q)));
+  const live=all.filter(a=>a.status!="soon"),soon=all.filter(a=>a.status=="soon");
+  const key={new:a=>a.updatedAt||0,dl:a=>counts[a.id]||0,rate:a=>avg(a.id)}[sort];
+  live.sort((x,y)=>key(y)-key(x));
+  $("#grid").innerHTML=live.length?live.map((a,i)=>cardH(a,i)).join(""):'<p class="empty">لا توجد نتائج.</p>';
+  $("#soonh").hidden=$("#soon").hidden=!soon.length;
+  $("#soon").innerHTML=soon.map((a,i)=>cardH(a,i,1)).join("");
 }
+$("#srt").onchange=e=>{sort=e.target.value;render()};
 $("#q").oninput=render;
 document.querySelectorAll(".chip").forEach(c=>c.onclick=()=>{filter=c.dataset.f;document.querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed",x==c));render()});
-$("#grid").onclick=e=>{const c=e.target.closest(".card");if(c)openApp(c.dataset.id)};
+$("main").onclick=e=>{const c=e.target.closest(".card");if(c)openApp(c.dataset.id)};
 const show=h=>{$("#dbody").innerHTML=h;if(!$("#dlg").open)$("#dlg").showModal()};
 $("#dlg").onclick=e=>{if(e.target==$("#dlg")||e.target.closest(".close"))$("#dlg").close()};
 
@@ -171,16 +194,16 @@ function openApp(id){
   const a=apps.find(x=>x.id==id);if(!a)return;
   if(follows.includes(id))setSeen(a);bell();
   show(`<button class="close" aria-label="إغلاق">×</button>
-  <div class="top">${ico(a)}<div><h2>${esc(a.name)}</h2><p>${a.type=="game"?"لعبة":"تطبيق"} · الإصدار ${esc(a.version)}</p></div></div>
+  <div class="top">${ico(a)}<div><h2>${esc(a.name)}</h2><p>${a.type=="game"?"لعبة":"تطبيق"}${a.status=="soon"?" · قريباً":" · الإصدار "+esc(a.version)+" · "+(counts[id]||0)+" تحميل"}</p></div></div>
   <div class="shots">${(a.shots||[]).map(s=>`<img src="${s}" alt="لقطة شاشة">`).join("")}</div>
   <h3>الوصف</h3><p class="t">${esc(a.desc)}</p>
   ${a.notes?`<h3>الجديد في هذا الإصدار</h3><p class="t">${esc(a.notes)}</p>`:""}
-  <div class="row"><button class="btn" id="dl">تحميل مجاناً</button>
+  <div class="row">${a.status=="soon"?`<button class="btn" disabled>قريباً</button>`:`<button class="btn" id="dl">تحميل مجاناً</button>`}
   ${user?`<button class="btn s" id="fo">${follows.includes(id)?"إيقاف إشعارات التحديث":"أبلغني بالتحديثات"}</button>`:""}
-  ${isAdmin()?`<button class="btn s" id="ed">تعديل</button><button class="btn d" id="rm">حذف</button>`:""}</div>${revHTML(id)}`);
+  ${isAdmin()?`<button class="btn s" id="ed">تعديل</button><button class="btn d" id="rm">حذف</button>`:""}</div>${a.status=="soon"?"":revHTML(id)}`);
   wireRev(id);
-  $("#dl").onclick=async()=>{
-    if(a.apk)window.open(a.apk,"_blank","noopener");else toast("رابط التحميل غير متوفر بعد");
+  if($("#dl"))$("#dl").onclick=async()=>{
+    if(a.apk){window.open(a.apk,"_blank","noopener");setDoc(doc(db,"counts",id),{n:increment(1)},{merge:true}).catch(()=>{})}else toast("رابط التحميل غير متوفر بعد");
     if(user&&!follows.includes(id))await follow(id,true);
     else if(!user)toast("سجّل دخولك بجوجل لتصلك إشعارات التحديثات");
   };
@@ -222,6 +245,19 @@ $("#auth").onclick=async()=>{
   try{user?await signOut(auth):await signInWithPopup(auth,new GoogleAuthProvider())}catch(e){toast("تعذّر تسجيل الدخول")}
 };
 
+/* الإحصائيات */
+$("#stb").onclick=async()=>{
+  show('<button class="close" aria-label="إغلاق">×</button><p class="t">جارٍ التحميل…</p>');
+  try{
+    const [st,us]=await Promise.all([getDoc(doc(db,"stats","site")),getDocs(collection(db,"users"))]),x=st.exists()?st.data():{};
+    const rows=[...apps].sort((a,b)=>(counts[b.id]||0)-(counts[a.id]||0)).map(a=>`<li><span><b>${esc(a.name)}</b><br>${counts[a.id]||0} تحميل · ${rv(a.id).length?"★ "+avg(a.id).toFixed(1)+" ("+rv(a.id).length+")":"بدون تقييم"}</span></li>`).join("");
+    const last=us.docs.map(d=>d.data()).sort((a,b)=>(b.last||0)-(a.last||0)).slice(0,15).map(u=>`<li><span>${esc(u.name)}<br><small>${esc(u.email)}</small></span></li>`).join("");
+    show(`<button class="close" aria-label="إغلاق">×</button><h2 style="font-family:Lalezar;font-weight:400;margin:0">الإحصائيات</h2>
+    <div class="stats"><div><b>${x.visits||0}</b>زيارة</div><div><b>${x.uniq||0}</b>زائر (جهاز)</div><div><b>${us.size}</b>سجّلوا دخول</div></div>
+    <h3>التطبيقات</h3><ul class="nl">${rows||"<li>لا يوجد</li>"}</ul><h3>آخر من سجّل دخول</h3><ul class="nl">${last||"<li>لا يوجد</li>"}</ul>`);
+  }catch(e){show('<button class="close">×</button><p class="t">تعذّر تحميل الإحصائيات. تأكد من القواعد.</p>')}
+};
+
 /* لوحة الإدارة */
 $("#addb").onclick=()=>form(null);
 function form(a){
@@ -229,10 +265,11 @@ function form(a){
   show(`<button class="close" aria-label="إغلاق">×</button><h2 style="font-family:Lalezar;font-weight:400;margin:0">${a?"تعديل":"إضافة"} تطبيق أو لعبة</h2>
   <form id="f">
   <label>الاسم<input type="text" name="name" required value="${esc(a?.name)}"></label>
+  <label>الحالة<select name="status"><option value="live">متاح للتحميل</option><option value="soon" ${a?.status=="soon"?"selected":""}>قريباً (قيد التطوير)</option></select></label>
   <label>النوع<select name="type"><option value="app" ${a?.type=="app"?"selected":""}>تطبيق</option><option value="game" ${a?.type=="game"?"selected":""}>لعبة</option></select></label>
   <label>الوصف<textarea name="desc" required>${esc(a?.desc)}</textarea></label>
-  <label>رقم الإصدار<input type="text" name="version" required placeholder="1.0.0" value="${esc(a?.version)}"></label>
-  <label>رابط ملف التحميل (APK)<input type="url" name="apk" required placeholder="https://github.com/…/releases/download/…" value="${esc(a?.apk)}"></label>
+  <label>رقم الإصدار<input type="text" name="version" placeholder="1.0.0" value="${esc(a?.version)}"></label>
+  <label>رابط ملف التحميل (APK)<input type="url" name="apk" placeholder="https://github.com/…/releases/download/…" value="${esc(a?.apk)}"></label>
   <label>ما الجديد في هذا الإصدار<textarea name="notes">${esc(a?.notes)}</textarea></label>
   <label>الأيقونة${a?.icon?" (اتركها فارغة للإبقاء على الحالية)":""}<input type="file" name="icon" accept="image/*"></label>
   <label>لقطات الشاشة${a?.shots?.length?" (اختيار صور جديدة يستبدل القديمة)":""}<input type="file" name="shots" accept="image/*" multiple></label>
@@ -241,16 +278,17 @@ function form(a){
 }
 async function save(e){
   e.preventDefault();const f=e.target,v=Object.fromEntries(new FormData(f)),btn=$("#sv");
+  if(v.status!="soon"&&(!v.apk||!v.version)){toast("اكتب رقم الإصدار ورابط التحميل");return}
   btn.disabled=true;btn.textContent="جارٍ الحفظ…";
   try{
     const id=editing?.id||doc(collection(db,"apps")).id;
-    const data={name:v.name.trim(),type:v.type,desc:v.desc.trim(),version:v.version.trim(),apk:v.apk.trim(),notes:v.notes.trim(),
+    const data={name:v.name.trim(),type:v.type,status:v.status,desc:v.desc.trim(),version:v.version.trim(),apk:v.apk.trim(),notes:v.notes.trim(),
       icon:editing?.icon||"",shots:editing?.shots||[],createdAt:editing?.createdAt||Date.now(),updatedAt:Date.now()};
     const ic=f.icon.files[0];if(ic)data.icon=await shrink(ic,192,.85,"image/webp");
     const sh=[...f.shots.files].slice(0,6);if(sh.length)data.shots=await Promise.all(sh.map(s=>shrink(s,720,.72,"image/jpeg")));
     await setDoc(doc(db,"apps",id),data);
     $("#dlg").close();toast("تم النشر ✔");
-    if(editing&&editing.version!=data.version)notify(id,data);
+    if(editing&&data.status!="soon"&&editing.version!=data.version)notify(id,data);
   }catch(err){toast("فشل الحفظ: "+(err.code||err.message));btn.disabled=false;btn.textContent="حفظ"}
 }
 async function notify(id,a){ // إيميل لكل من حمّل التطبيق (اختياري عبر EmailJS)
