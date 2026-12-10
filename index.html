@@ -152,6 +152,19 @@ dialog::backdrop{backdrop-filter:blur(4px)}
 [data-theme=dark] #soon .card{background:#142427b0}
 [data-theme=dark] .card.sk{background:linear-gradient(90deg,#142427 25%,#1D3438 50%,#142427 75%);background-size:200% 100%}
 [data-theme=dark] :is(.stats div,.nl li,.info div){background:#0B1514}
+.verse{margin:18px 0 0;padding:14px 18px;border-radius:18px;background:var(--card);border-inline-start:5px solid var(--sun);text-align:center}
+.verse p{margin:4px 0;font:700 22px/1.9 "Tajawal",serif}.verse small{color:var(--soft)}
+.sechead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:22px}
+.idea{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--card);border-radius:16px;padding:12px 16px;margin-top:8px;animation:in .4s both}
+.idea small{display:block;color:var(--soft)}
+#ideas{padding-bottom:50px}
+.shots img{cursor:zoom-in}
+input[type=date]{width:100%;padding:10px 14px;border:2px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink)}
+#lbd{width:100%;height:100%;max-width:100%;max-height:100%;margin:0;border-radius:0;background:#000d;box-shadow:none;animation:none}
+#lbd[open]{margin:0;border-radius:0;animation:none}
+#lbd .ls{display:flex;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;direction:ltr}
+#lbd img{flex:none;width:100%;height:100%;object-fit:contain;scroll-snap-align:center}
+#lbd .x{position:fixed;z-index:2;top:14px;right:14px;float:none}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -161,6 +174,8 @@ dialog::backdrop{backdrop-filter:blur(4px)}
   <button class="hbtn" id="tg" aria-label="الوضع الليلي">🌙</button>
   <button class="hbtn g" id="auth">دخول بجوجل</button>
   <div class="bar">
+    <button class="hbtn" id="lb">🏆 الترتيب</button>
+    <button class="hbtn" id="pts" hidden></button>
     <button class="hbtn" id="inst" hidden>تثبيت التطبيق</button>
     <button class="hbtn" id="bell" hidden aria-label="الإشعارات">🔔<span class="badge" id="bn" hidden>0</span></button>
     <button class="hbtn" id="stb" hidden>الإحصائيات</button>
@@ -171,20 +186,25 @@ dialog::backdrop{backdrop-filter:blur(4px)}
 
 <main class="wrap">
   <div id="cfgwarn" class="warn" hidden>الربط مع Firebase غير مفعّل بعد. ضع إعدادات مشروعك في أعلى السكربت (CONFIG).</div>
+  <div class="verse" id="vs"></div>
   <div class="tools">
     <input id="q" type="search" placeholder="ابحث عن تطبيق أو لعبة" aria-label="بحث">
     <button class="chip" data-f="all" aria-pressed="true">الكل</button>
     <button class="chip" data-f="app" aria-pressed="false">تطبيقات</button>
     <button class="chip" data-f="game" aria-pressed="false">ألعاب</button>
+    <button class="chip" data-f="fav" aria-pressed="false">♥ المفضلة</button>
     <select id="srt" aria-label="ترتيب"><option value="new">الأحدث</option><option value="dl">الأكثر تحميلاً</option><option value="rate">الأعلى تقييماً</option></select>
   </div>
   <div class="grid" id="grid"><div class="card sk"></div><div class="card sk"></div><div class="card sk"></div><div class="card sk"></div><div class="card sk"></div><div class="card sk"></div><noscript><p class="empty">متجر قاسم الصفدي: تطبيقات وألعاب أندرويد مجانية. فعّل جافاسكربت لعرض التطبيقات.</p></noscript></div>
-  <h2 class="sec" id="soonh" hidden>قريباً</h2>
+  <h2 class="sec" id="soonh" hidden>قريباً · صوّت على التالي</h2>
   <div class="grid" id="soon" hidden></div>
+  <div class="sechead"><h2 class="sec">أفكار الناس</h2><button class="btn s" id="addidea">+ اقترح فكرة</button></div>
+  <div id="ideas"></div>
 </main>
 <footer>© قاسم الصفدي · كل التطبيقات مجانية</footer>
 
 <dialog id="dlg"><div class="dlg" id="dbody"></div></dialog>
+<dialog id="lbd"></dialog>
 <div id="toast" role="status"></div>
 
 <script type="module">
@@ -210,7 +230,7 @@ $("#tg").onclick=()=>{const n=dk()?"light":"dark";document.documentElement.datas
 const vid=a=>{const m=(a.yt||"").match(/(?:v=|youtu\.be\/|shorts\/|embed\/)([\w-]{11})/);return m?`<div class="vid"><iframe src="https://www.youtube-nocookie.com/embed/${m[1]}" title="فيديو" loading="lazy" allowfullscreen></iframe></div>`:""};
 const infoH=a=>{const c=[["الحجم",a.size],["آخر تحديث",a.updatedAt&&new Date(a.updatedAt).toLocaleDateString("ar")],["أندرويد",a.minand&&a.minand+" فما فوق"]].filter(x=>x[1]);return c.length?`<div class="info">${c.map(x=>`<div><b>${esc(x[1])}</b>${x[0]}</div>`).join("")}</div>`:""};
 let deep=0;function openDeep(){if(deep)return;const p=new URLSearchParams(location.search).get("app");if(p&&apps.some(x=>x.id==p)){deep=1;openApp(p)}}
-let counts={},sort="new",apps=[],reviews=[],user=null,follows=[],filter="all",editing=null,db,auth;
+let ideas=[],profiles={},favs=[],votes=[],counts={},sort="new",apps=[],reviews=[],user=null,follows=[],filter="all",editing=null,db,auth;
 const isAdmin=()=>user&&ADMIN_EMAIL&&user.email===ADMIN_EMAIL;
 const seen=id=>localStorage.getItem("seen_"+id);
 const setSeen=a=>localStorage.setItem("seen_"+a.id,a.version);
@@ -224,34 +244,49 @@ else{
   const fb=initializeApp(CONFIG);db=getFirestore(fb);auth=getAuth(fb);
   onSnapshot(collection(db,"apps"),s=>{apps=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.updatedAt||0)-(a.updatedAt||0));render();bell();openDeep()});
   onSnapshot(collectionGroup(db,"reviews"),s=>{reviews=s.docs.map(d=>({uid:d.id,appId:d.ref.parent.parent.id,...d.data()}));render();bell()},()=>{});
+  onSnapshot(collection(db,"ideas"),s=>{ideas=s.docs.map(d=>({id:d.id,...d.data()}));render()},()=>{});
+  onSnapshot(collection(db,"profiles"),s=>{profiles={};s.docs.forEach(d=>profiles[d.id]=d.data().name);render()},()=>{});
+  onSnapshot(collectionGroup(db,"votes"),s=>{votes=s.docs.map(d=>({uid:d.id,appId:d.ref.parent.parent.id}));render()},()=>{});
   onSnapshot(collection(db,"counts"),s=>{counts={};s.docs.forEach(d=>counts[d.id]=d.data().n||0);render()},()=>{});
   const first=!localStorage.getItem("vis");localStorage.setItem("vis","1");
   if(!sessionStorage.getItem("v")){sessionStorage.setItem("v","1");setDoc(doc(db,"stats","site"),{visits:increment(1),uniq:increment(first?1:0)},{merge:true}).catch(()=>{})}
   onAuthStateChanged(auth,async u=>{
-    user=u;follows=[];
+    user=u;follows=[];favs=[];
     if(u)setDoc(doc(db,"users",u.uid),{email:u.email,name:u.displayName||"",last:Date.now()},{merge:true}).catch(()=>{});
-    if(u){const d=await getDoc(doc(db,"users",u.uid));follows=d.exists()?d.data().follows||[]:[]}
+    if(u){const d=await getDoc(doc(db,"users",u.uid));follows=d.exists()?d.data().follows||[]:[];favs=d.exists()?d.data().favs||[]:[]}
     $("#auth").innerHTML=u?`<img class="uimg" src="${esc(u.photoURL||"dev.png")}" alt=""> خروج`:"دخول بجوجل";
-    $("#bell").hidden=!u;$("#addb").hidden=$("#stb").hidden=!isAdmin();bell();
+    $("#bell").hidden=!u;$("#addb").hidden=$("#stb").hidden=!isAdmin();bell();render();
   });
 }
 
 /* الواجهة */
-const cardH=(a,i,soon)=>`<button class="card" data-id="${a.id}" style="--i:${i}">${ico(a)}<span class="cn">${esc(a.name)}</span><span class="cm">${a.type=="game"?"لعبة":"تطبيق"}${soon?"":" · "+esc(a.version)}</span><span class="cr">${soon?"قريباً":(rv(a.id).length?"★ "+avg(a.id).toFixed(1)+" · ":"")+(counts[a.id]||0)+" تحميل"}</span></button>`;
+const vc=id=>votes.filter(v=>v.appId==id).length,voted=id=>user&&votes.some(v=>v.appId==id&&v.uid==user.uid);
+const P=u=>10*reviews.filter(r=>r.uid==u).length+5*votes.filter(v=>v.uid==u).length;
+const lvl=p=>[[0,"جديد"],[20,"نشيط"],[50,"متحمّس"],[100,"نجم المتجر"]].filter(x=>p>=x[0]).pop()[1];
+const nm=(u,f)=>profiles[u]||f||"مستخدم";
+const board=()=>[...new Set([...reviews,...votes].map(x=>x.uid))].map(u=>({u,p:P(u)})).sort((x,y)=>y.p-x.p);
+const medOf=u=>{const i=board().findIndex(x=>x.u==u);return i>=0&&i<3&&board()[i].p>0?["🥇","🥈","🥉"][i]+" ":""};
+function pts(){const b=$("#pts");if(!user){b.hidden=true;return}const p=P(user.uid);b.hidden=false;b.textContent="⭐ "+p+" · "+lvl(p)}
+const cd=a=>{if(!a.soonDate)return"";const d=Math.ceil((new Date(a.soonDate+"T00:00:00")-Date.now())/864e5);return d>1?"بعد "+d+" يوم":d==1?"بعد يوم":d==0?"اليوم":"قريباً جداً"};
+const cardH=(a,i,soon)=>`<button class="card" data-id="${a.id}" style="--i:${i}">${ico(a)}<span class="cn">${esc(a.name)}</span><span class="cm">${a.type=="game"?"لعبة":"تطبيق"}${soon?"":" · "+esc(a.version)}</span><span class="cr">${soon?(cd(a)?"ينزل "+cd(a):"قريباً")+" · "+vc(a.id)+" صوت":(rv(a.id).length?"★ "+avg(a.id).toFixed(1)+" · ":"")+(counts[a.id]||0)+" تحميل"}</span></button>`;
 function render(){
   const q=$("#q").value.trim().toLowerCase();
-  const all=apps.filter(a=>(filter=="all"||a.type==filter)&&(!q||(a.name||"").toLowerCase().includes(q)));
+  const all=apps.filter(a=>(filter=="all"||(filter=="fav"?favs.includes(a.id):a.type==filter))&&(!q||(a.name||"").toLowerCase().includes(q)));
   const live=all.filter(a=>a.status!="soon"),soon=all.filter(a=>a.status=="soon");
   const key={new:a=>a.updatedAt||0,dl:a=>counts[a.id]||0,rate:a=>avg(a.id)}[sort];
   live.sort((x,y)=>key(y)-key(x));
   $("#grid").innerHTML=live.length?live.map((a,i)=>cardH(a,i)).join(""):'<p class="empty">لا توجد نتائج.</p>';
+  soon.sort((x,y)=>vc(y.id)-vc(x.id));
   $("#soonh").hidden=$("#soon").hidden=!soon.length;
   $("#soon").innerHTML=soon.map((a,i)=>cardH(a,i,1)).join("");
+  $("#ideas").innerHTML=[...ideas].sort((a,b)=>vc(b.id)-vc(a.id)).slice(0,15).map(i=>`<div class="idea"><span><b>${esc(i.text)}</b><small>${esc(nm(i.uid,i.name))}</small></span><span class="ra"><button class="btn s" data-iv="${i.id}">${voted(i.id)?"✓":"👍"} ${vc(i.id)}</button>${isAdmin()||(user&&user.uid==i.uid)?`<button class="btn d" data-idl="${i.id}">حذف</button>`:""}</span></div>`).join("")||'<p class="t">لا توجد أفكار بعد، كن أول من يقترح.</p>';
+  pts();
 }
 $("#srt").onchange=e=>{sort=e.target.value;render()};
 $("#q").oninput=render;
 document.querySelectorAll(".chip").forEach(c=>c.onclick=()=>{filter=c.dataset.f;document.querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed",x==c));render()});
-$("main").onclick=e=>{const c=e.target.closest(".card");if(c)openApp(c.dataset.id)};
+$("main").onclick=e=>{const c=e.target.closest(".card"),iv=e.target.closest("[data-iv]"),dl=e.target.closest("[data-idl]");
+  if(c)openApp(c.dataset.id);else if(iv)ideaVote(iv.dataset.iv);else if(dl){if(confirm("حذف هذه الفكرة؟"))deleteDoc(doc(db,"ideas",dl.dataset.idl))}else if(e.target.closest("#addidea"))ideaForm()};
 const show=h=>{$("#dbody").innerHTML=h;if(!$("#dlg").open)$("#dlg").showModal()};
 $("#dlg").onclose=()=>history.replaceState(null,"",location.pathname);
 $("#dlg").onclick=e=>{if(e.target==$("#dlg")||e.target.closest(".close"))$("#dlg").close()};
@@ -260,14 +295,15 @@ function openApp(id){
   const a=apps.find(x=>x.id==id);if(!a)return;history.replaceState(null,"","?app="+id);
   if(follows.includes(id))setSeen(a);bell();
   show(`<button class="close" aria-label="إغلاق">×</button>
-  <div class="top">${ico(a)}<div><h2>${esc(a.name)}</h2><p>${a.type=="game"?"لعبة":"تطبيق"}${a.status=="soon"?" · قريباً":" · الإصدار "+esc(a.version)+" · "+(counts[id]||0)+" تحميل"}</p></div></div>
+  <div class="top">${ico(a)}<div><h2>${esc(a.name)}</h2><p>${a.type=="game"?"لعبة":"تطبيق"}${a.status=="soon"?" · "+(cd(a)?"ينزل "+cd(a):"قريباً"):" · الإصدار "+esc(a.version)+" · "+(counts[id]||0)+" تحميل"}</p></div></div>
   <div class="shots">${(a.shots||[]).map(s=>`<img src="${s}" alt="لقطة شاشة">`).join("")}</div>
   ${vid(a)}${infoH(a)}<h3>الوصف</h3><p class="t">${esc(a.desc)}</p>
   ${a.notes?`<h3>الجديد في هذا الإصدار</h3><p class="t">${esc(a.notes)}</p>`:""}
-  <div class="row">${a.status=="soon"?`<button class="btn" disabled>قريباً</button>`:`<button class="btn" id="dl">تحميل مجاناً</button>`}<button class="btn s" id="sh">مشاركة</button>
+  <div class="row">${a.status=="soon"?`<button class="btn" id="vt">${voted(id)?"✓ صوّتّ (إلغاء)":"صوّت لهذا ("+vc(id)+")"}</button>`:`<button class="btn" id="dl">تحميل مجاناً</button>`}<button class="btn s" id="sh">مشاركة</button>${a.status=="soon"?"":`<button class="btn s" id="fv">${favs.includes(id)?"♥ في المفضلة":"♡ أضف للمفضلة"}</button>`}
   ${user?`<button class="btn s" id="fo">${follows.includes(id)?"إيقاف إشعارات التحديث":"أبلغني بالتحديثات"}</button>`:""}
   ${isAdmin()?`<button class="btn s" id="ed">تعديل</button><button class="btn d" id="rm">حذف</button>`:""}</div>${a.status=="soon"?"":revHTML(id)}`);
   wireRev(id);
+  document.querySelectorAll(".shots img").forEach((im,i)=>im.onclick=()=>lightbox(a.shots,i));
   if($("#dl"))$("#dl").onclick=async()=>{
     if(a.apk){window.open(a.apk,"_blank","noopener");setDoc(doc(db,"counts",id),{n:increment(1)},{merge:true}).catch(()=>{})}else toast("رابط التحميل غير متوفر بعد");
     if(user&&!follows.includes(id))await follow(id,true);
@@ -275,6 +311,8 @@ function openApp(id){
   };
   if($("#fo"))$("#fo").onclick=async()=>{await follow(id,!follows.includes(id));openApp(id)};
   $("#sh").onclick=async()=>{const u=location.origin+location.pathname+"?app="+id;try{if(navigator.share)await navigator.share({title:a.name,url:u});else{await navigator.clipboard.writeText(u);toast("تم نسخ الرابط")}}catch(e){}};
+  if($("#fv"))$("#fv").onclick=async()=>{if(!user)return toast("سجّل دخولك بجوجل أولاً");const on=!favs.includes(id);favs=on?[...favs,id]:favs.filter(x=>x!=id);await setDoc(doc(db,"users",user.uid),{favs:on?arrayUnion(id):arrayRemove(id)},{merge:true});toast(on?"أضيف للمفضلة":"أزيل من المفضلة");render();openApp(id)};
+  if($("#vt"))$("#vt").onclick=async()=>{if(!user)return toast("سجّل دخولك بجوجل لتصوّت");try{voted(id)?await deleteDoc(doc(db,"apps",id,"votes",user.uid)):await setDoc(doc(db,"apps",id,"votes",user.uid),{at:Date.now()});setTimeout(()=>openApp(id),500)}catch(e){toast("تعذّر التصويت")}};
   if($("#ed"))$("#ed").onclick=()=>form(a);
   if($("#rm"))$("#rm").onclick=async()=>{if(confirm("حذف «"+a.name+"» نهائياً؟")){await deleteDoc(doc(db,"apps",id));$("#dlg").close();toast("تم الحذف")}};
 }
@@ -282,13 +320,13 @@ function revHTML(id){
   const l=rv(id).sort((a,b)=>b.at-a.at),m=user&&l.find(r=>r.uid==user.uid);
   return `<h3>التقييمات${l.length?` · ★ ${avg(id).toFixed(1)} (${l.length})`:""}</h3>
   ${user?`<div class="rf"><div class="sp" id="sp">${[1,2,3,4,5].map(i=>`<button type="button" data-s="${i}" class="${m&&m.stars>=i?"on":""}" aria-label="${i} نجوم">★</button>`).join("")}</div><textarea id="rt" maxlength="300" placeholder="اكتب رأيك بأدب (اختياري)">${esc(m?.text)}</textarea><button class="btn s" id="rs">${m?"تحديث تقييمي":"إرسال التقييم"}</button></div>`:'<p class="t">سجّل دخولك بجوجل لتقيّم التطبيق.</p>'}
-  <ul class="nl">${l.map(r=>`<li><span><b>${esc(r.name)}</b> <span class="st">${"★".repeat(r.stars)}</span><br>${esc(r.text)}${r.reply?`<span class="rp"><b>رد المطوّر:</b> ${esc(r.reply)}</span>`:""}</span><span class="ra">${isAdmin()?`<button class="btn s" data-rp="${r.uid}">رد</button><button class="btn d" data-ban="${r.uid}">حظر</button>`:""}${isAdmin()||(user&&r.uid==user.uid)?`<button class="btn d" data-del="${r.uid}">حذف</button>`:""}</span></li>`).join("")}</ul>`;
+  <ul class="nl">${l.map(r=>`<li><span><b>${medOf(r.uid)}${esc(nm(r.uid,r.name))}</b> <span class="st">${"★".repeat(r.stars)}</span><br>${esc(r.text)}${r.reply?`<span class="rp"><b>رد المطوّر:</b> ${esc(r.reply)}</span>`:""}</span><span class="ra">${isAdmin()?`<button class="btn s" data-rp="${r.uid}">رد</button><button class="btn d" data-ban="${r.uid}">حظر</button>`:""}${isAdmin()||(user&&r.uid==user.uid)?`<button class="btn d" data-del="${r.uid}">حذف</button>`:""}</span></li>`).join("")}</ul>`;
 }
 function wireRev(id){
   const l=rv(id),m=user&&l.find(r=>r.uid==user.uid);let pick=m?.stars||0;
   document.querySelectorAll("#sp button").forEach(b=>b.onclick=()=>{pick=+b.dataset.s;document.querySelectorAll("#sp button").forEach(x=>x.classList.toggle("on",+x.dataset.s<=pick))});
   if($("#rs"))$("#rs").onclick=async()=>{if(!pick)return toast("اختر عدد النجوم أولاً");
-    try{await setDoc(doc(db,"apps",id,"reviews",user.uid),{stars:pick,text:$("#rt").value.trim().slice(0,300),name:user.displayName||"مستخدم",at:Date.now()},{merge:true});toast("شكراً لتقييمك");setTimeout(()=>openApp(id),500)}catch(e){toast("تعذّر الإرسال (قد تكون محظوراً من التقييم)")}};
+    try{await setDoc(doc(db,"apps",id,"reviews",user.uid),{stars:pick,text:$("#rt").value.trim().slice(0,300),name:nm(user.uid,user.displayName),at:Date.now()},{merge:true});toast("شكراً لتقييمك");setTimeout(()=>openApp(id),500)}catch(e){toast("تعذّر الإرسال (قد تكون محظوراً من التقييم)")}};
   document.querySelectorAll("[data-rp]").forEach(b=>b.onclick=async()=>{const t=prompt("اكتب ردك:",l.find(r=>r.uid==b.dataset.rp)?.reply||"");if(t===null)return;await setDoc(doc(db,"apps",id,"reviews",b.dataset.rp),{reply:t.trim().slice(0,300),replyAt:Date.now()},{merge:true});setTimeout(()=>openApp(id),500)});
   document.querySelectorAll("[data-ban]").forEach(b=>b.onclick=async()=>{const r=l.find(x=>x.uid==b.dataset.ban);if(!confirm("حظر "+r.name+" من التقييم وحذف تقييمه؟"))return;await setDoc(doc(db,"banned",r.uid),{name:r.name,at:Date.now()});await deleteDoc(doc(db,"apps",id,"reviews",r.uid));toast("تم الحظر");setTimeout(()=>openApp(id),500)});
   document.querySelectorAll("[data-del]").forEach(b=>b.onclick=async()=>{if(confirm("حذف هذا التقييم؟")){await deleteDoc(doc(db,"apps",id,"reviews",b.dataset.del));toast("تم الحذف");setTimeout(()=>openApp(id),500)}});
@@ -315,6 +353,34 @@ $("#auth").onclick=async()=>{
 };
 
 function countUp(){document.querySelectorAll("[data-n]").forEach(el=>{const n=+el.dataset.n,t0=performance.now();(function f(t){const p=Math.min(1,(t-t0)/900);el.textContent=Math.round(n*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)})(t0)})}
+const DK=[["آية اليوم","فَإِنَّ مَعَ الْعُسْرِ يُسْرًا * إِنَّ مَعَ الْعُسْرِ يُسْرًا","الشرح: 5-6"],["آية اليوم","أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ","الرعد: 28"],["آية اليوم","وَمَنْ يَتَوَكَّلْ عَلَى اللَّهِ فَهُوَ حَسْبُهُ","الطلاق: 3"],["آية اليوم","فَاذْكُرُونِي أَذْكُرْكُمْ","البقرة: 152"],["آية اليوم","وَقُلْ رَبِّ زِدْنِي عِلْمًا","طه: 114"],["آية اليوم","إِنَّ اللَّهَ مَعَ الصَّابِرِينَ","البقرة: 153"],["آية اليوم","وَلَسَوْفَ يُعْطِيكَ رَبُّكَ فَتَرْضَىٰ","الضحى: 5"],["آية اليوم","رَبِّ اشْرَحْ لِي صَدْرِي * وَيَسِّرْ لِي أَمْرِي","طه: 25-26"],["آية اليوم","حَسْبُنَا اللَّهُ وَنِعْمَ الْوَكِيلُ","آل عمران: 173"],["آية اليوم","إِنَّ رَحْمَتَ اللَّهِ قَرِيبٌ مِنَ الْمُحْسِنِينَ","الأعراف: 56"],["آية اليوم","وَاسْتَعِينُوا بِالصَّبْرِ وَالصَّلَاةِ","البقرة: 45"],["ذكر اليوم","سُبْحَانَ اللَّهِ وَبِحَمْدِهِ، سُبْحَانَ اللَّهِ الْعَظِيمِ","متفق عليه"],["ذكر اليوم","لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ","متفق عليه"],["ذكر اليوم","أَسْتَغْفِرُ اللَّهَ وَأَتُوبُ إِلَيْهِ","رواه البخاري"]];
+{const t=DK[Math.floor(Date.now()/864e5)%DK.length];$("#vs").innerHTML=`<small>${t[0]}</small><p>${t[1]}</p><small>${t[2]}</small>`}
+function lightbox(arr,i){const d=$("#lbd");d.innerHTML=`<button class="close x" aria-label="إغلاق">×</button><div class="ls">${arr.map(u=>`<img src="${u}" alt="">`).join("")}</div>`;d.showModal();d.querySelector(".ls").scrollLeft=i*d.clientWidth;d.onclick=e=>{if(e.target.tagName!="IMG")d.close()}}
+async function ideaVote(id){if(!user)return toast("سجّل دخولك بجوجل لتصوّت");try{voted(id)?await deleteDoc(doc(db,"ideas",id,"votes",user.uid)):await setDoc(doc(db,"ideas",id,"votes",user.uid),{at:Date.now()})}catch(e){toast("تعذّر التصويت")}}
+function ideaForm(){if(!user)return toast("سجّل دخولك بجوجل لتقترح");
+  show(`${X}${H("اقترح تطبيقاً أو لعبة")}<form id="if" class="rf"><textarea id="it" maxlength="140" placeholder="اكتب فكرتك بجملة أو جملتين" required></textarea><button class="btn">إرسال</button></form>`);
+  $("#if").onsubmit=async e=>{e.preventDefault();const t=$("#it").value.trim();if(t.length<3)return;try{await setDoc(doc(collection(db,"ideas")),{text:t,name:nm(user.uid,user.displayName),uid:user.uid,at:Date.now()});$("#dlg").close();toast("وصلت فكرتك، شكراً")}catch(err){toast("تعذّر الإرسال")}}}
+const X='<button class="close" aria-label="إغلاق">×</button>',H=t=>`<h2 style="font-family:Lalezar;font-weight:400;margin:0">${t}</h2>`;
+$("#pts").onclick=()=>{
+  const p=P(user.uid);
+  show(`${X}${H("حسابي")}<p class="t">⭐ ${p} نقطة · ${lvl(p)}</p>
+  <form id="pf" class="rf"><label>اسمك في المتجر<input type="text" id="pn" maxlength="24" value="${esc(nm(user.uid,user.displayName))}"></label><button class="btn">حفظ الاسم</button></form>
+  <ul class="nl"><li>كتابة تقييم<b>+10</b></li><li>التصويت على تطبيق قادم<b>+5</b></li></ul>
+  <p class="t">المستويات: جديد، نشيط (20)، متحمّس (50)، نجم المتجر (100). الأوائل يظهرون في لوحة الشرف بميداليات.</p>`);
+  $("#pf").onsubmit=async e=>{e.preventDefault();const n=$("#pn").value.trim();if(n.length<2||n.length>24)return toast("الاسم من 2 إلى 24 حرفاً");
+    try{await setDoc(doc(db,"profiles",user.uid),{name:n,at:Date.now()},{merge:true});toast("تم حفظ الاسم")}catch(err){toast("تعذّر الحفظ")}};
+};
+$("#lb").onclick=()=>{
+  const b=board().filter(x=>x.p>0).slice(0,20);
+  show(`${X}${H("لوحة الشرف")}<ul class="nl">${b.map((x,i)=>`<li><span>${["🥇","🥈","🥉"][i]||(i+1)+"."} <b>${esc(nm(x.u,(reviews.find(r=>r.uid==x.u)||{}).name))}</b> · ${lvl(x.p)}</span><span class="ra"><b>${x.p}</b>${isAdmin()?`<button class="btn s" data-rn="${x.u}">مسح الاسم</button><button class="btn d" data-bn="${x.u}">حظر وحذف</button>`:""}</span></li>`).join("")||"<li>لا أحد بعد. قيّم تطبيقاً لتظهر هنا.</li>"}</ul><p class="t">النقاط من التقييمات والتصويت.</p>`);
+  const again=()=>setTimeout(()=>$("#lb").click(),600);
+  document.querySelectorAll("[data-rn]").forEach(k=>k.onclick=async()=>{await setDoc(doc(db,"profiles",k.dataset.rn),{name:"مستخدم",at:Date.now()},{merge:true});toast("تم مسح الاسم");again()});
+  document.querySelectorAll("[data-bn]").forEach(k=>k.onclick=async()=>{const u=k.dataset.bn;if(!confirm("حظر هذا المستخدم وحذف تقييماته وأصواته؟"))return;
+    await setDoc(doc(db,"banned",u),{name:nm(u),at:Date.now()});
+    for(const r of reviews.filter(x=>x.uid==u))await deleteDoc(doc(db,"apps",r.appId,"reviews",u));
+    for(const v of votes.filter(x=>x.uid==u))await deleteDoc(doc(db,"apps",v.appId,"votes",u));
+    await deleteDoc(doc(db,"profiles",u)).catch(()=>{});toast("تم الحظر والحذف");again()});
+};
 /* الإحصائيات */
 $("#stb").onclick=async()=>{
   show('<button class="close" aria-label="إغلاق">×</button><p class="t">جارٍ التحميل…</p>');
@@ -341,6 +407,7 @@ function form(a){
   <label>الوصف<textarea name="desc" required>${esc(a?.desc)}</textarea></label>
   <label>رقم الإصدار<input type="text" name="version" placeholder="1.0.0" value="${esc(a?.version)}"></label>
   <label>رابط ملف التحميل (APK)<input type="url" name="apk" placeholder="https://github.com/…/releases/download/…" value="${esc(a?.apk)}"></label>
+  <label>تاريخ النزول المتوقع (لقريباً، اختياري)<input type="date" name="soon" value="${esc(a?.soonDate)}"></label>
   <label>الحجم (اختياري)<input type="text" name="size" placeholder="45 MB" value="${esc(a?.size)}"></label>
   <label>أقل إصدار أندرويد (اختياري)<input type="text" name="minand" placeholder="8.0" value="${esc(a?.minand)}"></label>
   <label>رابط فيديو يوتيوب (اختياري)<input type="url" name="yt" placeholder="https://youtu.be/..." value="${esc(a?.yt)}"></label>
@@ -356,7 +423,7 @@ async function save(e){
   btn.disabled=true;btn.textContent="جارٍ الحفظ…";
   try{
     const id=editing?.id||doc(collection(db,"apps")).id;
-    const data={name:v.name.trim(),type:v.type,status:v.status,desc:v.desc.trim(),version:v.version.trim(),apk:v.apk.trim(),notes:v.notes.trim(),yt:(v.yt||"").trim(),size:(v.size||"").trim(),minand:(v.minand||"").trim(),
+    const data={name:v.name.trim(),type:v.type,status:v.status,desc:v.desc.trim(),version:v.version.trim(),apk:v.apk.trim(),notes:v.notes.trim(),soonDate:v.soon||"",yt:(v.yt||"").trim(),size:(v.size||"").trim(),minand:(v.minand||"").trim(),
       icon:editing?.icon||"",shots:editing?.shots||[],createdAt:editing?.createdAt||Date.now(),updatedAt:Date.now()};
     const ic=f.icon.files[0];if(ic)data.icon=await shrink(ic,192,.85,"image/webp");
     const sh=[...f.shots.files].slice(0,6);if(sh.length)data.shots=await Promise.all(sh.map(s=>shrink(s,720,.72,"image/jpeg")));
