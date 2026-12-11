@@ -165,6 +165,23 @@ input[type=date]{width:100%;padding:10px 14px;border:2px solid var(--line);borde
 #lbd .ls{display:flex;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;direction:ltr}
 #lbd img{flex:none;width:100%;height:100%;object-fit:contain;scroll-snap-align:center}
 #lbd .x{position:fixed;z-index:2;top:14px;right:14px;float:none}
+.bar{position:fixed;inset-inline:0;bottom:0;z-index:6;display:flex;gap:4px;width:auto;padding:8px 8px calc(8px + env(safe-area-inset-bottom,0px));background:var(--card);border-radius:22px 22px 0 0;box-shadow:0 -8px 28px #0f4c4730;overflow-x:auto;animation:dock .6s .5s cubic-bezier(.2,.9,.3,1) both}
+@keyframes dock{from{transform:translateY(110%)}}
+.bar .hbtn{flex:1 0 auto;flex-direction:column;gap:2px;padding:6px 10px;border-radius:14px;background:transparent;color:var(--ink);font-size:12px;font-weight:700;min-width:62px;justify-content:center;transition:background .2s,transform .15s}
+.bar .hbtn:active{background:var(--bg);transform:scale(.92)}
+.bar i{font-style:normal;font-size:21px;line-height:1.1}
+.bar .badge{top:0;inset-inline-start:auto;inset-inline-end:8px}
+body{padding-bottom:88px}
+header .dev img{transition:width .3s,height .3s}
+header.sm .dev img{width:38px;height:38px}
+header.sm .dev small{display:none}
+.hero::before{translate:0 calc(var(--sy,0)*.22px)}
+.hero::after{translate:0 calc(var(--sy,0)*-.12px)}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .7s,transform .7s cubic-bezier(.2,.9,.3,1)}
+.rv.vis{opacity:1;transform:none}
+.card.na,.idea{animation:none}
+.say{display:inline-block;background:var(--sun);color:#10302D;padding:3px 14px;border-radius:16px 16px 16px 4px;font-weight:700;margin-bottom:8px;animation:pop .5s .6s both}
+footer a{color:var(--teal2);font-weight:700}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -173,16 +190,9 @@ input[type=date]{width:100%;padding:10px 14px;border:2px solid var(--line);borde
   <div class="dev"><img src="dev.png" alt="قاسم الصفدي"><div><b role="heading" aria-level="1">متجر قاسم الصفدي</b><small>المطوّر: قاسم الصفدي</small></div></div>
   <button class="hbtn" id="tg" aria-label="الوضع الليلي">🌙</button>
   <button class="hbtn g" id="auth">دخول بجوجل</button>
-  <div class="bar">
-    <button class="hbtn" id="lb">🏆 الترتيب</button>
-    <button class="hbtn" id="pts" hidden></button>
-    <button class="hbtn" id="inst" hidden>تثبيت التطبيق</button>
-    <button class="hbtn" id="bell" hidden aria-label="الإشعارات">🔔<span class="badge" id="bn" hidden>0</span></button>
-    <button class="hbtn" id="stb" hidden>الإحصائيات</button>
-    <button class="hbtn" id="addb" hidden>+ إضافة</button>
-  </div>
+  
 </div></header>
-<section class="hero"><img src="dev.png" alt=""><div><h2>تطبيقاتي وألعابي</h2><p>من تطوير قاسم الصفدي · الكل مجاني</p></div></section>
+<section class="hero"><img src="dev.png" alt=""><div><div class="say" id="say"></div><h2>تطبيقاتي وألعابي</h2><p>من تطوير قاسم الصفدي · الكل مجاني</p></div></section>
 
 <main class="wrap">
   <div id="cfgwarn" class="warn" hidden>الربط مع Firebase غير مفعّل بعد. ضع إعدادات مشروعك في أعلى السكربت (CONFIG).</div>
@@ -201,8 +211,17 @@ input[type=date]{width:100%;padding:10px 14px;border:2px solid var(--line);borde
   <div class="sechead"><h2 class="sec">أفكار الناس</h2><button class="btn s" id="addidea">+ اقترح فكرة</button></div>
   <div id="ideas"></div>
 </main>
-<footer>© قاسم الصفدي · كل التطبيقات مجانية</footer>
+<footer>© قاسم الصفدي · كل التطبيقات مجانية · <a href="privacy.html">سياسة الخصوصية والشروط</a></footer>
 
+<nav class="bar" aria-label="التنقل">
+  <button class="hbtn" id="hm"><i>🏠</i>الرئيسية</button>
+  <button class="hbtn" id="lb"><i>🏆</i>الترتيب</button>
+  <button class="hbtn" id="pts" hidden></button>
+  <button class="hbtn" id="bell" hidden aria-label="الإشعارات"><i>🔔</i>الإشعارات<span class="badge" id="bn" hidden>0</span></button>
+  <button class="hbtn" id="stb" hidden><i>📊</i>الإحصائيات</button>
+  <button class="hbtn" id="addb" hidden><i>＋</i>إضافة</button>
+  <button class="hbtn" id="inst" hidden><i>📲</i>تثبيت</button>
+</nav>
 <dialog id="dlg"><div class="dlg" id="dbody"></div></dialog>
 <dialog id="lbd"></dialog>
 <div id="toast" role="status"></div>
@@ -221,6 +240,7 @@ const EMAILJS={service:"",template:"",key:""}; // اختياري: لإرسال �
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const toast=m=>{const t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove("on"),3200)};
+{const rf=new URLSearchParams(location.search).get("ref");if(rf)localStorage.setItem("ref",rf)}
 if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
 let ip;addEventListener("beforeinstallprompt",e=>{e.preventDefault();ip=e;$("#inst").hidden=false});
 $("#inst").onclick=async()=>{ip.prompt();await ip.userChoice;$("#inst").hidden=true};
@@ -230,7 +250,7 @@ $("#tg").onclick=()=>{const n=dk()?"light":"dark";document.documentElement.datas
 const vid=a=>{const m=(a.yt||"").match(/(?:v=|youtu\.be\/|shorts\/|embed\/)([\w-]{11})/);return m?`<div class="vid"><iframe src="https://www.youtube-nocookie.com/embed/${m[1]}" title="فيديو" loading="lazy" allowfullscreen></iframe></div>`:""};
 const infoH=a=>{const c=[["الحجم",a.size],["آخر تحديث",a.updatedAt&&new Date(a.updatedAt).toLocaleDateString("ar")],["أندرويد",a.minand&&a.minand+" فما فوق"]].filter(x=>x[1]);return c.length?`<div class="info">${c.map(x=>`<div><b>${esc(x[1])}</b>${x[0]}</div>`).join("")}</div>`:""};
 let deep=0;function openDeep(){if(deep)return;const p=new URLSearchParams(location.search).get("app");if(p&&apps.some(x=>x.id==p)){deep=1;openApp(p)}}
-let ideas=[],profiles={},favs=[],votes=[],counts={},sort="new",apps=[],reviews=[],user=null,follows=[],filter="all",editing=null,db,auth;
+let referrals=[],animOn=true,ideas=[],profiles={},favs=[],votes=[],counts={},sort="new",apps=[],reviews=[],user=null,follows=[],filter="all",editing=null,db,auth;
 const isAdmin=()=>user&&ADMIN_EMAIL&&user.email===ADMIN_EMAIL;
 const seen=id=>localStorage.getItem("seen_"+id);
 const setSeen=a=>localStorage.setItem("seen_"+a.id,a.version);
@@ -244,6 +264,7 @@ else{
   const fb=initializeApp(CONFIG);db=getFirestore(fb);auth=getAuth(fb);
   onSnapshot(collection(db,"apps"),s=>{apps=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.updatedAt||0)-(a.updatedAt||0));render();bell();openDeep()});
   onSnapshot(collectionGroup(db,"reviews"),s=>{reviews=s.docs.map(d=>({uid:d.id,appId:d.ref.parent.parent.id,...d.data()}));render();bell()},()=>{});
+  onSnapshot(collection(db,"referrals"),s=>{referrals=s.docs.map(d=>({uid:d.id,...d.data()}));render()},()=>{});
   onSnapshot(collection(db,"ideas"),s=>{ideas=s.docs.map(d=>({id:d.id,...d.data()}));render()},()=>{});
   onSnapshot(collection(db,"profiles"),s=>{profiles={};s.docs.forEach(d=>profiles[d.id]=d.data().name);render()},()=>{});
   onSnapshot(collectionGroup(db,"votes"),s=>{votes=s.docs.map(d=>({uid:d.id,appId:d.ref.parent.parent.id}));render()},()=>{});
@@ -253,6 +274,7 @@ else{
   onAuthStateChanged(auth,async u=>{
     user=u;follows=[];favs=[];
     if(u)setDoc(doc(db,"users",u.uid),{email:u.email,name:u.displayName||"",last:Date.now()},{merge:true}).catch(()=>{});
+    const rf=localStorage.getItem("ref");if(u&&rf&&rf!=u.uid)setDoc(doc(db,"referrals",u.uid),{by:rf,at:Date.now()}).catch(()=>{}).finally(()=>localStorage.removeItem("ref"));
     if(u){const d=await getDoc(doc(db,"users",u.uid));follows=d.exists()?d.data().follows||[]:[];favs=d.exists()?d.data().favs||[]:[]}
     $("#auth").innerHTML=u?`<img class="uimg" src="${esc(u.photoURL||"dev.png")}" alt=""> خروج`:"دخول بجوجل";
     $("#bell").hidden=!u;$("#addb").hidden=$("#stb").hidden=!isAdmin();bell();render();
@@ -261,14 +283,15 @@ else{
 
 /* الواجهة */
 const vc=id=>votes.filter(v=>v.appId==id).length,voted=id=>user&&votes.some(v=>v.appId==id&&v.uid==user.uid);
-const P=u=>10*reviews.filter(r=>r.uid==u).length+5*votes.filter(v=>v.uid==u).length;
+const refActive=id=>reviews.some(x=>x.uid==id)||votes.some(x=>x.uid==id);
+const P=u=>10*reviews.filter(r=>r.uid==u).length+5*votes.filter(v=>v.uid==u).length+15*referrals.filter(r=>r.by==u&&refActive(r.uid)).length;
 const lvl=p=>[[0,"جديد"],[20,"نشيط"],[50,"متحمّس"],[100,"نجم المتجر"]].filter(x=>p>=x[0]).pop()[1];
 const nm=(u,f)=>profiles[u]||f||"مستخدم";
-const board=()=>[...new Set([...reviews,...votes].map(x=>x.uid))].map(u=>({u,p:P(u)})).sort((x,y)=>y.p-x.p);
+const board=()=>[...new Set([...reviews,...votes].map(x=>x.uid).concat(referrals.map(r=>r.by)))].map(u=>({u,p:P(u)})).sort((x,y)=>y.p-x.p);
 const medOf=u=>{const i=board().findIndex(x=>x.u==u);return i>=0&&i<3&&board()[i].p>0?["🥇","🥈","🥉"][i]+" ":""};
-function pts(){const b=$("#pts");if(!user){b.hidden=true;return}const p=P(user.uid);b.hidden=false;b.textContent="⭐ "+p+" · "+lvl(p)}
+function pts(){const b=$("#pts");if(!user){b.hidden=true;return}const p=P(user.uid);b.hidden=false;b.innerHTML="<i>⭐</i>"+p+" · "+lvl(p)}
 const cd=a=>{if(!a.soonDate)return"";const d=Math.ceil((new Date(a.soonDate+"T00:00:00")-Date.now())/864e5);return d>1?"بعد "+d+" يوم":d==1?"بعد يوم":d==0?"اليوم":"قريباً جداً"};
-const cardH=(a,i,soon)=>`<button class="card" data-id="${a.id}" style="--i:${i}">${ico(a)}<span class="cn">${esc(a.name)}</span><span class="cm">${a.type=="game"?"لعبة":"تطبيق"}${soon?"":" · "+esc(a.version)}</span><span class="cr">${soon?(cd(a)?"ينزل "+cd(a):"قريباً")+" · "+vc(a.id)+" صوت":(rv(a.id).length?"★ "+avg(a.id).toFixed(1)+" · ":"")+(counts[a.id]||0)+" تحميل"}</span></button>`;
+const cardH=(a,i,soon)=>`<button class="card${animOn?"":" na"}" data-id="${a.id}" style="--i:${i}">${ico(a)}<span class="cn">${esc(a.name)}</span><span class="cm">${a.type=="game"?"لعبة":"تطبيق"}${soon?"":" · "+esc(a.version)}</span><span class="cr">${soon?(cd(a)?"ينزل "+cd(a):"قريباً")+" · "+vc(a.id)+" صوت":(rv(a.id).length?"★ "+avg(a.id).toFixed(1)+" · ":"")+(counts[a.id]||0)+" تحميل"}</span></button>`;
 function render(){
   const q=$("#q").value.trim().toLowerCase();
   const all=apps.filter(a=>(filter=="all"||(filter=="fav"?favs.includes(a.id):a.type==filter))&&(!q||(a.name||"").toLowerCase().includes(q)));
@@ -280,6 +303,7 @@ function render(){
   $("#soonh").hidden=$("#soon").hidden=!soon.length;
   $("#soon").innerHTML=soon.map((a,i)=>cardH(a,i,1)).join("");
   $("#ideas").innerHTML=[...ideas].sort((a,b)=>vc(b.id)-vc(a.id)).slice(0,15).map(i=>`<div class="idea"><span><b>${esc(i.text)}</b><small>${esc(nm(i.uid,i.name))}</small></span><span class="ra"><button class="btn s" data-iv="${i.id}">${voted(i.id)?"✓":"👍"} ${vc(i.id)}</button>${isAdmin()||(user&&user.uid==i.uid)?`<button class="btn d" data-idl="${i.id}">حذف</button>`:""}</span></div>`).join("")||'<p class="t">لا توجد أفكار بعد، كن أول من يقترح.</p>';
+  if(live.length)animOn=false;
   pts();
 }
 $("#srt").onchange=e=>{sort=e.target.value;render()};
@@ -360,26 +384,33 @@ async function ideaVote(id){if(!user)return toast("سجّل دخولك بجوج�
 function ideaForm(){if(!user)return toast("سجّل دخولك بجوجل لتقترح");
   show(`${X}${H("اقترح تطبيقاً أو لعبة")}<form id="if" class="rf"><textarea id="it" maxlength="140" placeholder="اكتب فكرتك بجملة أو جملتين" required></textarea><button class="btn">إرسال</button></form>`);
   $("#if").onsubmit=async e=>{e.preventDefault();const t=$("#it").value.trim();if(t.length<3)return;try{await setDoc(doc(collection(db,"ideas")),{text:t,name:nm(user.uid,user.displayName),uid:user.uid,at:Date.now()});$("#dlg").close();toast("وصلت فكرتك، شكراً")}catch(err){toast("تعذّر الإرسال")}}}
+$("#hm").onclick=()=>scrollTo({top:0,behavior:"smooth"});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("vis");io.unobserve(e.target)}}),{threshold:.1});
+document.querySelectorAll(".verse,.tools,.sechead").forEach(el=>{el.classList.add("rv");io.observe(el)});
+addEventListener("scroll",()=>{document.documentElement.style.setProperty("--sy",scrollY);document.querySelector("header").classList.toggle("sm",scrollY>40)},{passive:true});
+{const d=new Date(),h=d.getHours();$("#say").textContent=d.getDay()==5?"جمعة مباركة":h<5?"سهران؟":h<12?"صباح الخير":h<17?"نهارك سعيد":h<20?"مساء الخير":"مساء النور"}
 const X='<button class="close" aria-label="إغلاق">×</button>',H=t=>`<h2 style="font-family:Lalezar;font-weight:400;margin:0">${t}</h2>`;
 $("#pts").onclick=()=>{
-  const p=P(user.uid);
+  const p=P(user.uid),mine=referrals.filter(r=>r.by==user.uid),act=mine.filter(r=>refActive(r.uid)).length;
   show(`${X}${H("حسابي")}<p class="t">⭐ ${p} نقطة · ${lvl(p)}</p>
   <form id="pf" class="rf"><label>اسمك في المتجر<input type="text" id="pn" maxlength="24" value="${esc(nm(user.uid,user.displayName))}"></label><button class="btn">حفظ الاسم</button></form>
-  <ul class="nl"><li>كتابة تقييم<b>+10</b></li><li>التصويت على تطبيق قادم<b>+5</b></li></ul>
+  <h3>ادعُ أصدقاءك</h3><p class="t">لكل صديق يسجّل من رابطك ثم يقيّم أو يصوّت تحصل على 15 نقطة. دعوتَ ${mine.length}، والنشطون منهم ${act}.</p><button class="btn s" id="inv" type="button">مشاركة رابط الدعوة</button>
+  <ul class="nl"><li>دعوة صديق نشيط<b>+15</b></li><li>كتابة تقييم<b>+10</b></li><li>التصويت على تطبيق قادم<b>+5</b></li></ul>
   <p class="t">المستويات: جديد، نشيط (20)، متحمّس (50)، نجم المتجر (100). الأوائل يظهرون في لوحة الشرف بميداليات.</p>`);
+  $("#inv").onclick=async()=>{const u=location.origin+location.pathname+"?ref="+user.uid;try{if(navigator.share)await navigator.share({title:"متجر قاسم الصفدي",text:"حمّل تطبيقات وألعاب مجانية",url:u});else{await navigator.clipboard.writeText(u);toast("تم نسخ رابط الدعوة")}}catch(e){}};
   $("#pf").onsubmit=async e=>{e.preventDefault();const n=$("#pn").value.trim();if(n.length<2||n.length>24)return toast("الاسم من 2 إلى 24 حرفاً");
     try{await setDoc(doc(db,"profiles",user.uid),{name:n,at:Date.now()},{merge:true});toast("تم حفظ الاسم")}catch(err){toast("تعذّر الحفظ")}};
 };
 $("#lb").onclick=()=>{
   const b=board().filter(x=>x.p>0).slice(0,20);
-  show(`${X}${H("لوحة الشرف")}<ul class="nl">${b.map((x,i)=>`<li><span>${["🥇","🥈","🥉"][i]||(i+1)+"."} <b>${esc(nm(x.u,(reviews.find(r=>r.uid==x.u)||{}).name))}</b> · ${lvl(x.p)}</span><span class="ra"><b>${x.p}</b>${isAdmin()?`<button class="btn s" data-rn="${x.u}">مسح الاسم</button><button class="btn d" data-bn="${x.u}">حظر وحذف</button>`:""}</span></li>`).join("")||"<li>لا أحد بعد. قيّم تطبيقاً لتظهر هنا.</li>"}</ul><p class="t">النقاط من التقييمات والتصويت.</p>`);
+  show(`${X}${H("لوحة الشرف")}<ul class="nl">${b.map((x,i)=>`<li><span>${["🥇","🥈","🥉"][i]||(i+1)+"."} <b>${esc(nm(x.u,(reviews.find(r=>r.uid==x.u)||{}).name))}</b> · ${lvl(x.p)}</span><span class="ra"><b>${x.p}</b>${isAdmin()?`<button class="btn s" data-rn="${x.u}">مسح الاسم</button><button class="btn d" data-bn="${x.u}">حظر وحذف</button>`:""}</span></li>`).join("")||"<li>لا أحد بعد. قيّم تطبيقاً لتظهر هنا.</li>"}</ul><p class="t">النقاط من التقييمات والتصويت ودعوة الأصدقاء.</p>`);
   const again=()=>setTimeout(()=>$("#lb").click(),600);
   document.querySelectorAll("[data-rn]").forEach(k=>k.onclick=async()=>{await setDoc(doc(db,"profiles",k.dataset.rn),{name:"مستخدم",at:Date.now()},{merge:true});toast("تم مسح الاسم");again()});
   document.querySelectorAll("[data-bn]").forEach(k=>k.onclick=async()=>{const u=k.dataset.bn;if(!confirm("حظر هذا المستخدم وحذف تقييماته وأصواته؟"))return;
     await setDoc(doc(db,"banned",u),{name:nm(u),at:Date.now()});
     for(const r of reviews.filter(x=>x.uid==u))await deleteDoc(doc(db,"apps",r.appId,"reviews",u));
     for(const v of votes.filter(x=>x.uid==u))await deleteDoc(doc(db,"apps",v.appId,"votes",u));
-    await deleteDoc(doc(db,"profiles",u)).catch(()=>{});toast("تم الحظر والحذف");again()});
+    await deleteDoc(doc(db,"profiles",u)).catch(()=>{});await deleteDoc(doc(db,"referrals",u)).catch(()=>{});toast("تم الحظر والحذف");again()});
 };
 /* الإحصائيات */
 $("#stb").onclick=async()=>{
